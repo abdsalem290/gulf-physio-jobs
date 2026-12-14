@@ -103,12 +103,16 @@ async def crawl(settings: Settings, client: httpx.AsyncClient) -> tuple[list[Raw
     queries, sources = load_sources(settings.sources_file)
     failed: list[str] = []
 
+    limit = asyncio.Semaphore(10)  # at most 10 sites crawled at once
+
     async def run(cfg: SourceConfig) -> list[RawListing]:
+        # A university's careers pages rarely hold more than a few faculty adverts.
+        details = min(settings.max_detail_pages_per_source, 15) if cfg.kind == "university" else settings.max_detail_pages_per_source
         try:
-            return await asyncio.wait_for(
-                SCRAPERS.get(cfg.kind, GenericScraper)(cfg, queries, client, settings.max_detail_pages_per_source).run(),
-                timeout=240,
-            )
+            async with limit:
+                return await asyncio.wait_for(
+                    SCRAPERS.get(cfg.kind, GenericScraper)(cfg, queries, client, details).run(), timeout=240,
+                )
         except Exception as exc:  # noqa: BLE001 - one broken source must not stop the report
             log.warning("source %s failed: %s", cfg.name, exc)
             failed.append(cfg.name)

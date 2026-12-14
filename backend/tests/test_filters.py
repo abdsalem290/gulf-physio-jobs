@@ -179,3 +179,30 @@ def test_unstated_salary_is_kept_but_low_stated_salary_is_dropped():
     job = pipeline.evaluate(no_salary, fx, scales, settings)
     assert job is not None and job.salary.estimated
     assert pipeline.evaluate(low_salary, fx, scales, settings) is None
+
+
+def test_university_careers_page_is_found_from_home_page():
+    import asyncio
+
+    import httpx
+
+    from app.scrapers.base import GenericScraper, SourceConfig
+
+    pages = {
+        "https://uni.example/": '<a href="/en/careers">Careers</a> <a href="/student/career-services">Career Services</a>'
+                                '<a href="/faculty-of-medicine">Faculty of Medicine</a>',
+        "https://uni.example/en/careers": '<ul><li><a href="/en/careers/42">Associate Professor of Physiology</a></li></ul>',
+        "https://uni.example/en/careers/42": "<h1>Associate Professor of Physiology</h1><p>Department of Physiology, Muscat, Oman</p>",
+    }
+
+    def handler(request):
+        html = pages.get(str(request.url))
+        return httpx.Response(200, text=html) if html else httpx.Response(404)
+
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            cfg = SourceConfig.from_dict({"name": "Uni", "kind": "university", "country": "OM", "urls": ["https://uni.example/"]})
+            return await GenericScraper(cfg, ["physiology"], client).run()
+
+    out = asyncio.run(go())
+    assert [l.url for l in out] == ["https://uni.example/en/careers/42"]

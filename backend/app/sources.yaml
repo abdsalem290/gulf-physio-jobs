@@ -4,6 +4,8 @@
 # requirements. Career-portal URLs change: if a source keeps failing, update its URL here.
 #   kind: search  → `urls` may contain {q} which is replaced by each query (URL-encoded)
 #   kind: portal  → a university careers page, scanned as-is
+#   kind: university → `urls` is the university's home page; its careers/jobs pages are found from the
+#                      home page's links every day (plus any fixed `careers:` URLs), then scanned
 #   kind: oracle_hcm → an Oracle Recruiting Cloud career site, read through its public JSON (needs `site`)
 #   gulf_only: true → on worldwide boards, follow only adverts whose card names a Gulf country or city
 #   country: optional default country for listings found there
@@ -44,27 +46,114 @@ sources:
   # Bayt, GulfTalent, Naukrigulf, Foundit Gulf, HigherEdJobs, jobs.ac.uk, AcademicPositions,
   # AcademicJobs.com, APS Job Board. Adverts seen there can be added to data/manual_listings.yaml.
 
-  # ---------- University HR / careers portals ----------
-  # Saudi Arabia
+  # ---------- University careers portals with a fixed URL pattern ----------
   - { name: Alfaisal University, kind: portal, country: SA, urls: ["https://jobs.alfaisal.edu/com/"], link_pattern: "/com/pages/" }
-  - { name: King Saud University, kind: portal, country: SA, urls: ["https://dfpa.ksu.edu.sa/en/jobs", "https://dfpa.ksu.edu.sa/en"] }
   - { name: King Abdulaziz University, kind: portal, country: SA, urls: ["https://www.kau.edu.sa/en/announcements", "https://www.kau.edu.sa/ar/announcements"], link_pattern: "/announcement/" }
-  - { name: Qassim University, kind: portal, country: SA, urls: ["https://www.qu.edu.sa/en/jobs/"] }
   - { name: Sulaiman Al Rajhi University, kind: portal, country: SA, urls: ["https://www.careers-page.com/sulaiman-al-rajhi-university-2"], link_pattern: "/job/" }
-  - { name: King Abdullah University of Science and Technology, kind: portal, country: SA, urls: ["https://www.kaust.edu.sa/en/about/faculty-positions"] }
-  # Qatar
-  - { name: Qatar University, kind: portal, country: QA, urls: ["https://careers.qu.edu.qa/"] }
   - { name: Weill Cornell Medicine-Qatar, kind: portal, country: QA, urls: ["https://jobs.weill.cornell.edu/Qatar/go/All-Qatar-Jobs/9047900/", "https://wcmq-academicpositions.odoo.com/jobs"], link_pattern: "/Qatar/job/|/jobs/[a-z]" }
   - { name: Hamad Bin Khalifa University, kind: portal, country: QA, urls: ["https://www.hbku.edu.qa/en/careers"], link_pattern: "/en/careers/[a-z]" }
-  # United Arab Emirates
-  - { name: United Arab Emirates University, kind: portal, country: AE, urls: ["https://jobs.uaeu.ac.ae/"] }
-  - { name: Mohammed Bin Rashid University of Medicine and Health Sciences, kind: portal, country: AE, urls: ["https://www.mbru.ac.ae/work-at-mbru/"] }
-  - { name: RAK Medical and Health Sciences University, kind: portal, country: AE, urls: ["https://www.rakmhsu.ac.ae/careers-medicine", "https://www.rakmhsu.ac.ae/careers-university"] }
   - { name: Ajman University, kind: oracle_hcm, country: AE, urls: ["https://iabeey.fa.ocs.oraclecloud.com"], site: CX_1001 }
+
+  # ---------- Every other official university site in the five countries ----------
+  # The careers page is found from the home page each day; `careers:` adds pages known on 2026-12-14.
+  # Saudi Arabia: public universities
+  - { name: King Saud University, kind: university, country: SA, urls: ["https://ksu.edu.sa/en"], careers: ["https://dfpa.ksu.edu.sa/en"] }
+  - { name: King Saud bin Abdulaziz University for Health Sciences, kind: university, country: SA, urls: ["https://www.ksau-hs.edu.sa/"] }
+  - { name: Imam Abdulrahman Bin Faisal University, kind: university, country: SA, urls: ["https://www.iau.edu.sa/en"], careers: ["https://www.iau.edu.sa/en/jobs"] }
+  - { name: King Faisal University, kind: university, country: SA, urls: ["https://www.kfu.edu.sa/en"], careers: ["https://www.kfu.edu.sa/en/Deans/Faculty_Affairs/Pages/Department-of-Contracting.aspx"] }
+  - { name: Umm Al-Qura University, kind: university, country: SA, urls: ["https://uqu.edu.sa/en"] }
+  - { name: Qassim University, kind: university, country: SA, urls: ["https://www.qu.edu.sa/en/"], careers: ["https://www.qu.edu.sa/en/jobs/"] }
+  - { name: Taibah University, kind: university, country: SA, urls: ["https://www.taibahu.edu.sa/"] }
+  - { name: King Khalid University, kind: university, country: SA, urls: ["https://www.kku.edu.sa/en"] }
+  - { name: Jazan University, kind: university, country: SA, urls: ["https://www.jazanu.edu.sa/en"], careers: ["https://jazanu.edu.sa/en/apply-for-vacancy"] }
+  - { name: Taif University, kind: university, country: SA, urls: ["https://www.tu.edu.sa/En"] }
+  - { name: University of Ha'il, kind: university, country: SA, urls: ["https://www.uoh.edu.sa/"] }
+  - { name: Jouf University, kind: university, country: SA, urls: ["https://www.ju.edu.sa/en/"] }
+  - { name: University of Tabuk, kind: university, country: SA, urls: ["https://www.ut.edu.sa/en"] }
+  - { name: Najran University, kind: university, country: SA, urls: ["https://www.nu.edu.sa/en/"] }
+  - { name: Al-Baha University, kind: university, country: SA, urls: ["https://www.bu.edu.sa/en"] }
+  - { name: Northern Border University, kind: university, country: SA, urls: ["https://www.nbu.edu.sa/en"] }
+  - { name: Princess Nourah bint Abdulrahman University, kind: university, country: SA, urls: ["https://www.pnu.edu.sa/en/"] }
+  - { name: Majmaah University, kind: university, country: SA, urls: ["https://www.mu.edu.sa/en"] }
+  - { name: Shaqra University, kind: university, country: SA, urls: ["https://www.su.edu.sa/en"] }
+  - { name: Prince Sattam bin Abdulaziz University, kind: university, country: SA, urls: ["https://www.psau.edu.sa/en"] }
+  - { name: University of Bisha, kind: university, country: SA, urls: ["https://www.ub.edu.sa/"] }
+  - { name: University of Jeddah, kind: university, country: SA, urls: ["https://www.uj.edu.sa/"] }
+  - { name: University of Hafr Al Batin, kind: university, country: SA, urls: ["https://www.uhb.edu.sa/"] }
+  - { name: Imam Mohammad Ibn Saud Islamic University, kind: university, country: SA, urls: ["https://imamu.edu.sa/en"] }
+  - { name: Islamic University of Madinah, kind: university, country: SA, urls: ["https://iu.edu.sa/"] }
+  - { name: King Fahd University of Petroleum and Minerals, kind: university, country: SA, urls: ["https://www.kfupm.edu.sa/"] }
+  - { name: King Abdullah University of Science and Technology, kind: university, country: SA, urls: ["https://www.kaust.edu.sa/en"], careers: ["https://www.kaust.edu.sa/en/about/faculty-positions"] }
+  - { name: Saudi Electronic University, kind: university, country: SA, urls: ["https://seu.edu.sa/"] }
+  # Saudi Arabia: private universities and medical colleges
+  - { name: Prince Sultan University, kind: university, country: SA, urls: ["https://www.psu.edu.sa/en"] }
+  - { name: Prince Mohammad Bin Fahd University, kind: university, country: SA, urls: ["https://www.pmu.edu.sa/"] }
+  - { name: Dar Al Uloom University, kind: university, country: SA, urls: ["https://dau.edu.sa/en"] }
+  - { name: Effat University, kind: university, country: SA, urls: ["https://www.effatuniversity.edu.sa/"] }
+  - { name: Dar Al-Hekma University, kind: university, country: SA, urls: ["https://www.dah.edu.sa/"] }
+  - { name: AlMaarefa University, kind: university, country: SA, urls: ["https://www.um.edu.sa/"] }
+  - { name: Riyadh Elm University, kind: university, country: SA, urls: ["https://www.riyadh.edu.sa/"] }
+  - { name: Batterjee Medical College, kind: university, country: SA, urls: ["https://www.bmc.edu.sa/"] }
+  - { name: Ibn Sina National College for Medical Studies, kind: university, country: SA, urls: ["https://www.ibnsina.edu.sa/"] }
+  - { name: Vision Colleges, kind: university, country: SA, urls: ["https://vision.edu.sa/"] }
+  - { name: Al Yamamah University, kind: university, country: SA, urls: ["https://yu.edu.sa/"] }
+  - { name: University of Business and Technology, kind: university, country: SA, urls: ["https://www.ubt.edu.sa/"] }
+  - { name: Mustaqbal University, kind: university, country: SA, urls: ["https://www.uom.edu.sa/"] }
+
+  # Qatar
+  - { name: Qatar University, kind: university, country: QA, urls: ["https://www.qu.edu.qa/"], careers: ["https://careers.qu.edu.qa/"] }
+  - { name: University of Doha for Science and Technology, kind: university, country: QA, urls: ["https://www.udst.edu.qa/"], careers: ["https://www.udst.edu.qa/careers-0"] }
+  - { name: Lusail University, kind: university, country: QA, urls: ["https://lu.edu.qa/"] }
+  - { name: Doha Institute for Graduate Studies, kind: university, country: QA, urls: ["https://www.dohainstitute.edu.qa/en"] }
+  - { name: Texas A&M University at Qatar, kind: university, country: QA, urls: ["https://www.qatar.tamu.edu/"] }
+
+  # United Arab Emirates
+  - { name: United Arab Emirates University, kind: university, country: AE, urls: ["https://www.uaeu.ac.ae/en/"], careers: ["https://jobs.uaeu.ac.ae/"] }
+  - { name: Zayed University, kind: university, country: AE, urls: ["https://zu.ac.ae/main/en/"], careers: ["https://zu.ac.ae/main/en/careers/index"] }
+  - { name: Higher Colleges of Technology, kind: university, country: AE, urls: ["https://www.hct.ac.ae/en/"] }
+  - { name: University of Sharjah, kind: university, country: AE, urls: ["https://www.sharjah.ac.ae/"], careers: ["https://sharjah.ac.ae/Services/Departments/Human-Resources-Department/Talent-Acquisition-Section"] }
+  - { name: American University of Sharjah, kind: university, country: AE, urls: ["https://www.aus.edu/"] }
+  - { name: Mohammed Bin Rashid University of Medicine and Health Sciences, kind: university, country: AE, urls: ["https://www.mbru.ac.ae/"], careers: ["https://www.mbru.ac.ae/work-at-mbru/"] }
+  - { name: Gulf Medical University, kind: university, country: AE, urls: ["https://gmu.ac.ae/"] }
+  - { name: RAK Medical and Health Sciences University, kind: university, country: AE, urls: ["https://www.rakmhsu.ac.ae/"], careers: ["https://www.rakmhsu.ac.ae/careers-medicine", "https://www.rakmhsu.ac.ae/careers-university"] }
+  - { name: Dubai Medical University, kind: university, country: AE, urls: ["https://www.dmu.ae/"] }
+  - { name: Fatima College of Health Sciences, kind: university, country: AE, urls: ["https://www.fchs.ac.ae/"] }
+  - { name: New York University Abu Dhabi, kind: university, country: AE, urls: ["https://nyuad.nyu.edu/en/"] }
+  - { name: Abu Dhabi University, kind: university, country: AE, urls: ["https://www.adu.ac.ae/"] }
+  - { name: Al Ain University, kind: university, country: AE, urls: ["https://aau.ac.ae/en"] }
+  - { name: American University in Dubai, kind: university, country: AE, urls: ["https://www.aud.edu/"] }
+  - { name: American University of Ras Al Khaimah, kind: university, country: AE, urls: ["https://aurak.ac.ae/"] }
+  - { name: University of Dubai, kind: university, country: AE, urls: ["https://ud.ac.ae/"] }
+  - { name: Canadian University Dubai, kind: university, country: AE, urls: ["https://www.cud.ac.ae/"] }
+  - { name: University of Wollongong in Dubai, kind: university, country: AE, urls: ["https://www.uowdubai.ac.ae/"] }
+  - { name: American University in the Emirates, kind: university, country: AE, urls: ["https://www.aue.ae/"] }
+  - { name: Sorbonne University Abu Dhabi, kind: university, country: AE, urls: ["https://www.sorbonne.ae/"] }
+  - { name: Mohamed bin Zayed University of Artificial Intelligence, kind: university, country: AE, urls: ["https://mbzuai.ac.ae/"] }
+  - { name: Khalifa University, kind: university, country: AE, urls: ["https://www.ku.ac.ae/"], careers: ["https://www.ku.ac.ae/careers"] }
+
+  # Kuwait
+  - { name: Kuwait University, kind: university, country: KW, urls: ["https://www.ku.edu.kw/"], careers: ["https://www.ku.edu.kw/en/jobs"] }
+  - { name: Abdullah Al Salem University, kind: university, country: KW, urls: ["https://aasu.edu.kw/"] }
+  - { name: Gulf University for Science and Technology, kind: university, country: KW, urls: ["https://www.gust.edu.kw/"] }
+  - { name: American University of Kuwait, kind: university, country: KW, urls: ["https://www.auk.edu.kw/"] }
+  - { name: Australian University Kuwait, kind: university, country: KW, urls: ["https://ack.edu.kw/"] }
+  - { name: American University of the Middle East, kind: university, country: KW, urls: ["https://www.aum.edu.kw/"] }
+  - { name: Kuwait College of Science and Technology, kind: university, country: KW, urls: ["https://www.kcst.edu.kw/"] }
+  - { name: Public Authority for Applied Education and Training, kind: university, country: KW, urls: ["https://www.paaet.edu.kw/"] }
+  - { name: Arab Open University Kuwait, kind: university, country: KW, urls: ["https://www.aou.edu.kw/"] }
+
   # Oman
-  - { name: National University of Science and Technology, kind: portal, country: OM, urls: ["https://portal.nu.edu.om/jobs/"] }
-  # Not reachable from GitHub on 2026-12-14 (firewall blocks, broken TLS certificate chain or no jobs page):
-  # Kuwait University (ku.edu.kw certificate chain incomplete), Khalifa University and Abdullah Al Salem
-  # University (firewall "Web Page Blocked"), Sultan Qaboos University ("Request Rejected"), University of
-  # Sharjah HR site (timeout), Gulf Medical University (JavaScript-only portal). Their adverts usually also
-  # appear on Times Higher Education or Chronicle, which are searched above.
+  - { name: Sultan Qaboos University, kind: university, country: OM, urls: ["https://www.squ.edu.om/"] }
+  - { name: National University of Science and Technology, kind: university, country: OM, urls: ["https://nu.edu.om/"], careers: ["https://nu.edu.om/careers/", "https://portal.nu.edu.om/jobs/"] }
+  - { name: University of Technology and Applied Sciences, kind: university, country: OM, urls: ["https://www.utas.edu.om/"] }
+  - { name: University of Nizwa, kind: university, country: OM, urls: ["https://www.unizwa.edu.om/"] }
+  - { name: Sohar University, kind: university, country: OM, urls: ["https://www.su.edu.om/"] }
+  - { name: Dhofar University, kind: university, country: OM, urls: ["https://www.du.edu.om/"] }
+  - { name: University of Buraimi, kind: university, country: OM, urls: ["https://www.uob.edu.om/"] }
+  - { name: A'Sharqiyah University, kind: university, country: OM, urls: ["https://www.asu.edu.om/"] }
+  - { name: Muscat University, kind: university, country: OM, urls: ["https://www.muscatuniversity.edu.om/"] }
+  - { name: German University of Technology in Oman, kind: university, country: OM, urls: ["https://www.gutech.edu.om/"] }
+  - { name: Middle East College, kind: university, country: OM, urls: ["https://www.mec.edu.om/"] }
+  # Sites that block automated visitors (firewall, bot challenge, or no access from outside the country)
+  # show up in the report's failed list; we do not try to get around those blocks. On 2026-12-14 about a
+  # third of these sites refused GitHub's servers. Their adverts usually also appear on THE / Chronicle.

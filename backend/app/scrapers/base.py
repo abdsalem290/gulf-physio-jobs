@@ -58,6 +58,24 @@ class SourceConfig:
 
 _RANK_OR_PHYSIO = re.compile(r"physiolog|professor|faculty|أستاذ|استاذ|وظائف الأعضاء|فسيولوجيا|الفيزيولوجيا", re.I)
 _ARABIC = re.compile(r"[؀-ۿ]")
+_CAREERS = re.compile(
+    r"\b(?:careers?|jobs?|vacanc(?:y|ies)|employment|recruitment|work\s+(?:with|at)\s+us|join\s+(?:us|our)|"
+    r"faculty\s+(?:positions|openings|recruitment)|academic\s+(?:positions|vacancies|jobs))\b|"
+    r"وظائف|الوظائف|التوظيف|توظيف|فرص\s*(?:العمل|عمل|وظيفية)|الشواغر|التعاقد|انضم\s+إلينا",
+    re.I,
+)
+_CAREERS_URL = re.compile(r"career|/jobs?\b|^jobs?\.|vacanc|recruit|employment|work-at|join-us|oraclecloud|successfactors|"
+                          r"myworkday|taleo|odoo\.com|careers-page|trakstar|bamboohr", re.I)
+_COMMON_CAREERS_PATHS = ("/en/careers", "/careers", "/en/jobs", "/jobs", "/en/vacancies", "/vacancies", "/en/employment",
+                         "/employment")
+# Student career services, social networks and the job boards that refuse bots are not careers pages.
+_NOT_CAREERS = re.compile(
+    r"career[\s-]*(?:services?|cent(?:er|re)|guidance|counsel|development|fair|day|advis)|student|alumni|internship|"
+    r"graduate[\s-]*employ|outcomes|employability|careers?fair|entrepreneur|training|/news/|/events?/|jadarat\.sa|"
+    r"linkedin\.|facebook\.|twitter\.|x\.com/|instagram\.|youtube\.|bayt\.|gulftalent\.|indeed\.|"
+    r"mailto:|\.pdf$",
+    re.I,
+)
 
 
 def page_text(html: str) -> tuple[str, str]:
@@ -78,6 +96,7 @@ class GenericScraper:
         self.client = client
         self.max_details = max_details
         self._link_re = re.compile(cfg.link_pattern) if cfg.link_pattern else None
+        self.home_reached = False
 
     def _search_urls(self) -> list[str]:
         if self.cfg.kind != "search":
@@ -108,6 +127,40 @@ class GenericScraper:
                 return None
         return None
 
+    async def _discover_career_pages(self) -> list[str]:
+        """University home page → its careers / jobs pages (so a moved careers URL is found again)."""
+        pages: list[str] = list(self.cfg.extra.get("careers") or [])
+        self.home_reached = False
+        for home in self.cfg.urls:
+            html = await self._get(home)
+            if not html:
+                continue
+            self.home_reached = True
+            soup = BeautifulSoup(html, "lxml")
+            for a in soup.find_all("a", href=True):
+                href = urljoin(home, a["href"]).split("#")[0]
+                text = a.get_text(" ", strip=True)
+                if not href.startswith("http") or _NOT_CAREERS.search(f"{href} {text}"):
+                    continue
+                if _CAREERS.search(text) or _CAREERS_URL.search(urlparse(href).path + " " + urlparse(href).netloc):
+                    pages.append(href)
+        if self.home_reached and not pages:
+            # Menus built by JavaScript hide the link: try the usual careers addresses.
+            for home in self.cfg.urls:
+                root = f"{urlparse(home).scheme}://{urlparse(home).netloc}"
+                for path in _COMMON_CAREERS_PATHS:
+                    try:
+                        r = await self.client.get(root + path, follow_redirects=True)
+                    except httpx.HTTPError:
+                        continue
+                    if r.status_code < 400 and urlparse(str(r.url)).path.strip("/") and _CAREERS.search(r.text[:200000]):
+                        pages.append(str(r.url))
+                        break
+        # Known careers pages first, then up to 6 careers links found on the home page.
+        pages = list(dict.fromkeys(pages))[:8]
+        log.info("%s: careers pages %s", self.cfg.name, pages)
+        return pages
+
     def _candidate_links(self, html: str, base_url: str) -> list[tuple[str, str]]:
         soup = BeautifulSoup(html, "lxml")
         host = urlparse(base_url).netloc
@@ -136,15 +189,21 @@ class GenericScraper:
         listings: list[RawListing] = []
         links: dict[str, str] = {}
         pages_ok = 0
-        for url in self._search_urls():
+        list_urls = await self._discover_career_pages() if self.cfg.kind == "university" else self._search_urls()
+        if self.cfg.kind == "university" and not list_urls:
+            why = "no careers page found on the site" if self.home_reached else "home page unreachable"
+            raise SourceUnavailable(f"{self.cfg.name}: {why}")
+        for url in list_urls:
             html = await self._get(url)
             if not html:
                 continue
             pages_ok += 1
-            for href, text in self._candidate_links(html, url):
+            page_links = self._candidate_links(html, url)
+            for href, text in page_links:
                 links.setdefault(href, text)
-            if self.cfg.kind == "portal":
-                # Some portals list vacancies inline without detail pages.
+            if self.cfg.kind in ("portal", "university") and not any(is_physiology(t) for _, t in page_links):
+                # Some portals list vacancies inline without detail pages. (Skipped when the page links to
+                # a physiology advert, so the index page itself is not reported as a job.)
                 title, text = page_text(html)
                 if is_physiology(text) and classify(text):
                     listings.append(RawListing(title=title, url=url, source=self.cfg.name,
