@@ -90,16 +90,23 @@ class GenericScraper:
             urls += [u.replace("{q}", qq if self.cfg.slug_queries else qq) for u in self.cfg.urls]
         return list(dict.fromkeys(urls))
 
-    async def _get(self, url: str) -> str | None:
-        try:
-            r = await self.client.get(url, follow_redirects=True)
-            if r.status_code >= 400:
-                log.info("%s: HTTP %s for %s", self.cfg.name, r.status_code, url)
+    async def _get(self, url: str, attempts: int = 3) -> str | None:
+        for attempt in range(1, attempts + 1):
+            try:
+                r = await self.client.get(url, follow_redirects=True)
+                if r.status_code >= 400:
+                    log.info("%s: HTTP %s for %s", self.cfg.name, r.status_code, url)
+                    return None
+                return r.text
+            except (httpx.TimeoutException, httpx.ConnectError) as exc:
+                # Some university sites are slow or drop the first connection: try again shortly.
+                log.info("%s: %s for %s (attempt %d/%d)", self.cfg.name, exc.__class__.__name__, url, attempt, attempts)
+                if attempt < attempts:
+                    await asyncio.sleep(5 * attempt)
+            except httpx.HTTPError as exc:
+                log.info("%s: %s for %s", self.cfg.name, exc.__class__.__name__, url)
                 return None
-            return r.text
-        except httpx.HTTPError as exc:
-            log.info("%s: %s for %s", self.cfg.name, exc.__class__.__name__, url)
-            return None
+        return None
 
     def _candidate_links(self, html: str, base_url: str) -> list[tuple[str, str]]:
         soup = BeautifulSoup(html, "lxml")
