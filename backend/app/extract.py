@@ -11,7 +11,7 @@ COUNTRIES: dict[str, list[str]] = {
     "QA": ["qatar", "doha", "قطر", "الدوحة"],
     "AE": ["united arab emirates", "uae", "u.a.e", "abu dhabi", "dubai", "sharjah", "al ain", "ajman", "ras al khaimah",
            "الإمارات", "أبوظبي", "دبي", "الشارقة", "العين"],
-    "SA": ["saudi", "ksa", "riyadh", "jeddah", "dammam", "thuwal", "makkah", "mecca", "medina", "abha", "al khobar",
+    "SA": ["saudi", "ksa", "riyadh", "jeddah", "dammam", "thuwal", "qassim", "buraidah", "taif", "makkah", "mecca", "medina", "abha", "al khobar",
            "السعودية", "الرياض", "جدة", "الدمام", "مكة", "المدينة"],
     "OM": ["oman", "muscat", "sohar", "salalah", "nizwa", "سلطنة عمان", "عُمان", "مسقط"],
 }
@@ -28,6 +28,14 @@ UNIVERSITY_AR: dict[str, str] = {
     "King Abdulaziz University": "جامعة الملك عبدالعزيز",
     "King Abdullah University of Science and Technology": "جامعة الملك عبدالله للعلوم والتقنية",
     "Sultan Qaboos University": "جامعة السلطان قابوس",
+    "Alfaisal University": "جامعة الفيصل",
+    "Qassim University": "جامعة القصيم",
+    "Sulaiman Al Rajhi University": "جامعة سليمان الراجحي",
+    "Weill Cornell Medicine-Qatar": "وايل كورنيل للطب - قطر",
+    "Hamad Bin Khalifa University": "جامعة حمد بن خليفة",
+    "RAK Medical and Health Sciences University": "جامعة رأس الخيمة للطب والعلوم الصحية",
+    "Ajman University": "جامعة عجمان",
+    "National University of Science and Technology": "الجامعة الوطنية للعلوم والتكنولوجيا",
 }
 
 RANK_AR = {"ASSISTANT": "أستاذ مساعد", "ASSOCIATE": "أستاذ مشارك", "FULL": "أستاذ"}

@@ -19,6 +19,7 @@ from .ranks import classify, is_physiology, is_physiology_post
 from .salary import SalaryScales, parse_salary
 from .scrapers.base import GenericScraper, RawListing, SourceConfig
 from .scrapers.manual import load_manual
+from .scrapers.oracle_hcm import OracleHcmScraper
 from .storage import Storage
 
 log = logging.getLogger(__name__)
@@ -34,29 +35,34 @@ def job_id(listing: RawListing) -> str:
 
 def evaluate(listing: RawListing, fx: Fx, scales: SalaryScales, settings: Settings) -> Job | None:
     """Apply every filter to one listing; return a Job or None if it is excluded."""
-    if not is_physiology_post(listing.title, listing.body):
+    def skip(reason: str) -> None:
+        log.info("excluded (%s): %s | %s", reason, listing.title[:90], listing.url)
         return None
+
+    if not is_physiology_post(listing.title, listing.body):
+        return skip("not a physiology post")
     # Rank must be in the title (or, failing that, in the first lines of the advert).
     ranks = classify(listing.title) or classify("\n".join(listing.body.splitlines()[:15]))
     if not ranks:
-        return None
+        return skip("rank not Assistant/Associate/Full Professor")
 
     country = extract.detect_country(listing.location, listing.institution, listing.title, listing.body[:3000],
                                      default=listing.country_hint)
     if country not in GCC:
-        return None
+        return skip(f"country {country}")
 
     salary = parse_salary(listing.body, COUNTRY_CURRENCY[country])
     if salary is None:
         if settings.unknown_salary_policy != "estimate":
-            return None
+            return skip("salary not stated")
         salary = scales.estimate(country, listing.institution, ranks)
         if salary is None:
-            return None
+            return skip("salary not stated, no estimate")
 
     total_jod = to_jod(salary.total_monthly or 0.0, salary.currency, fx)
     if total_jod is None or total_jod < settings.min_monthly_jod:
-        return None
+        est = " (estimated)" if salary.estimated else ""
+        return skip(f"salary {total_jod or 0:,.0f} JOD{est} < {settings.min_monthly_jod:,.0f}")
 
     deadline = extract.detect_deadline(listing.body)
     university = listing.institution or "—"
@@ -80,6 +86,9 @@ def evaluate(listing: RawListing, fx: Fx, scales: SalaryScales, settings: Settin
     )
 
 
+SCRAPERS = {"oracle_hcm": OracleHcmScraper}
+
+
 def load_sources(path: str) -> tuple[list[str], list[SourceConfig]]:
     with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
@@ -93,7 +102,8 @@ async def crawl(settings: Settings, client: httpx.AsyncClient) -> tuple[list[Raw
     async def run(cfg: SourceConfig) -> list[RawListing]:
         try:
             return await asyncio.wait_for(
-                GenericScraper(cfg, queries, client, settings.max_detail_pages_per_source).run(), timeout=240
+                SCRAPERS.get(cfg.kind, GenericScraper)(cfg, queries, client, settings.max_detail_pages_per_source).run(),
+                timeout=240,
             )
         except Exception as exc:  # noqa: BLE001 - one broken source must not stop the report
             log.warning("source %s failed: %s", cfg.name, exc)

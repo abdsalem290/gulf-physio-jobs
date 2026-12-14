@@ -10,9 +10,14 @@ from urllib.parse import quote, quote_plus, urljoin, urlparse
 import httpx
 from bs4 import BeautifulSoup
 
+from ..extract import detect_country
 from ..ranks import classify, is_physiology
 
 log = logging.getLogger(__name__)
+
+
+class SourceUnavailable(RuntimeError):
+    """Raised when none of a source's list pages could be fetched."""
 
 
 @dataclass
@@ -36,6 +41,7 @@ class SourceConfig:
     link_pattern: str | None = None
     english_only: bool = False
     slug_queries: bool = False
+    gulf_only: bool = False
     extra: dict = field(default_factory=dict)
 
     @classmethod
@@ -45,6 +51,7 @@ class SourceConfig:
             **known,
             english_only=bool(d.get("english_only")),
             slug_queries=bool(d.get("slug_queries")),
+            gulf_only=bool(d.get("gulf_only")),
             extra={k: v for k, v in d.items() if k not in cls.__dataclass_fields__},
         )
 
@@ -111,6 +118,9 @@ class GenericScraper:
                     continue
             elif urlparse(href).netloc and urlparse(href).netloc != host and "career" not in href and "job" not in href:
                 continue
+            if self.cfg.gulf_only and detect_country(text, context) is None:
+                # Worldwide job boards: only follow adverts whose card names a Gulf country or city.
+                continue
             if _RANK_OR_PHYSIO.search(f"{text} {context} {href}") and href not in seen:
                 seen[href] = text or context[:120]
         return list(seen.items())
@@ -118,10 +128,12 @@ class GenericScraper:
     async def run(self) -> list[RawListing]:
         listings: list[RawListing] = []
         links: dict[str, str] = {}
+        pages_ok = 0
         for url in self._search_urls():
             html = await self._get(url)
             if not html:
                 continue
+            pages_ok += 1
             for href, text in self._candidate_links(html, url):
                 links.setdefault(href, text)
             if self.cfg.kind == "portal":
@@ -132,6 +144,10 @@ class GenericScraper:
                                                institution=self.cfg.name, body=text,
                                                country_hint=self.cfg.country))
             await asyncio.sleep(0.5)  # be polite
+
+        if pages_ok == 0:
+            # Every list page failed (blocked, moved or timed out): report the source as failed.
+            raise SourceUnavailable(f"{self.cfg.name}: no page could be fetched")
 
         # Physiology in the link text first, then other faculty links.
         ordered = sorted(links.items(), key=lambda kv: 0 if is_physiology(kv[1]) else 1)

@@ -4,52 +4,67 @@
 # requirements. Career-portal URLs change: if a source keeps failing, update its URL here.
 #   kind: search  → `urls` may contain {q} which is replaced by each query (URL-encoded)
 #   kind: portal  → a university careers page, scanned as-is
+#   kind: oracle_hcm → an Oracle Recruiting Cloud career site, read through its public JSON (needs `site`)
+#   gulf_only: true → on worldwide boards, follow only adverts whose card names a Gulf country or city
 #   country: optional default country for listings found there
 
 queries: ["physiology", "medical physiology", "human physiology", "clinical physiology", "علم وظائف الأعضاء", "الفسيولوجيا"]
 
 sources:
-  # ---------- Aggregators ----------
-  - name: HigherEdJobs
-    kind: search
-    urls: ["https://www.higheredjobs.com/search/advanced_action.cfm?Keyword={q}&PosType=1&InstType=&JobCat=&Region=&SubRegion=&Metro=&OnlyTitle=0&SortBy=1&NumJobs=50"]
-    link_pattern: "details\\.cfm\\?JobCode="
-    english_only: true
+  # ---------- Aggregators (all checked from a GitHub runner on 2026-12-14) ----------
   - name: Times Higher Education Unijobs
     kind: search
     urls:
       - "https://www.timeshighereducation.com/unijobs/listings/?keywords={q}&location=middle-east"
-    link_pattern: "/unijobs/listing/"
+      - "https://www.timeshighereducation.com/unijobs/listings/middle-east/?keywords={q}"
+    link_pattern: "/unijobs/listing/\\d+"
     english_only: true
+    gulf_only: true
   - name: Chronicle Jobs
     kind: search
-    urls: ["https://jobs.chronicle.com/searchjobs/?Keywords={q}&CountryCode=&LocationId=&countrycode=AE"]
-    link_pattern: "/job/"
+    urls:
+      - "https://jobs.chronicle.com/jobs/middle-east/?Keywords={q}"
+      - "https://jobs.chronicle.com/searchjobs/?Keywords={q}+Saudi"
+      - "https://jobs.chronicle.com/searchjobs/?Keywords={q}+Qatar"
+      - "https://jobs.chronicle.com/searchjobs/?Keywords={q}+Emirates"
+    link_pattern: "/job/\\d+"
     english_only: true
-  - name: Bayt
+    gulf_only: true
+  - name: Nature Careers
     kind: search
     urls:
-      - "https://www.bayt.com/en/kuwait/jobs/{q}-professor-jobs/"
-      - "https://www.bayt.com/en/qatar/jobs/{q}-professor-jobs/"
-      - "https://www.bayt.com/en/uae/jobs/{q}-professor-jobs/"
-      - "https://www.bayt.com/en/saudi-arabia/jobs/{q}-professor-jobs/"
-      - "https://www.bayt.com/en/oman/jobs/{q}-professor-jobs/"
-    link_pattern: "/en/[a-z-]+/jobs/.+-\\d+/"
+      - "https://www.nature.com/naturecareers/jobs/search?keywords={q}&location=Middle+East"
+      - "https://www.nature.com/naturecareers/jobs/search?keywords={q}+Saudi+Arabia"
+      - "https://www.nature.com/naturecareers/jobs/search?keywords={q}+United+Arab+Emirates"
+      - "https://www.nature.com/naturecareers/jobs/search?keywords={q}+Qatar"
+    link_pattern: "/naturecareers/job/\\d+"
     english_only: true
-    slug_queries: true
-  - name: GulfTalent
-    kind: search
-    urls: ["https://www.gulftalent.com/jobs/search?keyword={q}"]
-    link_pattern: "/jobs/.+-\\d+"
-    english_only: true
+    gulf_only: true
+  # Not used, because they refuse automated access (403, bot challenge or firewall), which we respect:
+  # Bayt, GulfTalent, Naukrigulf, Foundit Gulf, HigherEdJobs, jobs.ac.uk, AcademicPositions,
+  # AcademicJobs.com, APS Job Board. Adverts seen there can be added to data/manual_listings.yaml.
 
   # ---------- University HR / careers portals ----------
-  - { name: Kuwait University, kind: portal, country: KW, urls: ["https://www.ku.edu.kw/en/jobs", "https://hsc.ku.edu.kw/"] }
+  # Saudi Arabia
+  - { name: Alfaisal University, kind: portal, country: SA, urls: ["https://jobs.alfaisal.edu/com/"], link_pattern: "/com/pages/" }
+  - { name: King Saud University, kind: portal, country: SA, urls: ["https://dfpa.ksu.edu.sa/en/jobs", "https://dfpa.ksu.edu.sa/en"] }
+  - { name: King Abdulaziz University, kind: portal, country: SA, urls: ["https://www.kau.edu.sa/en/announcements", "https://www.kau.edu.sa/ar/announcements"], link_pattern: "/announcement/" }
+  - { name: Qassim University, kind: portal, country: SA, urls: ["https://www.qu.edu.sa/en/jobs/"] }
+  - { name: Sulaiman Al Rajhi University, kind: portal, country: SA, urls: ["https://www.careers-page.com/sulaiman-al-rajhi-university-2"], link_pattern: "/job/" }
+  - { name: King Abdullah University of Science and Technology, kind: portal, country: SA, urls: ["https://www.kaust.edu.sa/en/about/faculty-positions"] }
+  # Qatar
   - { name: Qatar University, kind: portal, country: QA, urls: ["https://careers.qu.edu.qa/"] }
+  - { name: Weill Cornell Medicine-Qatar, kind: portal, country: QA, urls: ["https://jobs.weill.cornell.edu/Qatar/go/All-Qatar-Jobs/9047900/", "https://wcmq-academicpositions.odoo.com/jobs"], link_pattern: "/Qatar/job/|/jobs/[a-z]" }
+  - { name: Hamad Bin Khalifa University, kind: portal, country: QA, urls: ["https://www.hbku.edu.qa/en/careers"], link_pattern: "/en/careers/[a-z]" }
+  # United Arab Emirates
   - { name: United Arab Emirates University, kind: portal, country: AE, urls: ["https://jobs.uaeu.ac.ae/"] }
-  - { name: Khalifa University, kind: portal, country: AE, urls: ["https://www.ku.ac.ae/careers"] }
-  - { name: Mohammed Bin Rashid University of Medicine and Health Sciences, kind: portal, country: AE, urls: ["https://www.mbru.ac.ae/careers/"] }
-  - { name: King Saud University, kind: portal, country: SA, urls: ["https://ksu.edu.sa/en/jobs"] }
-  - { name: King Abdulaziz University, kind: portal, country: SA, urls: ["https://www.kau.edu.sa/Pages-Jobs.aspx"] }
-  - { name: King Abdullah University of Science and Technology, kind: portal, country: SA, urls: ["https://www.kaust.edu.sa/en/about/careers"] }
-  - { name: Sultan Qaboos University, kind: portal, country: OM, urls: ["https://www.squ.edu.om/Jobs"] }
+  - { name: Mohammed Bin Rashid University of Medicine and Health Sciences, kind: portal, country: AE, urls: ["https://www.mbru.ac.ae/work-at-mbru/"] }
+  - { name: RAK Medical and Health Sciences University, kind: portal, country: AE, urls: ["https://www.rakmhsu.ac.ae/careers-medicine", "https://www.rakmhsu.ac.ae/careers-university"] }
+  - { name: Ajman University, kind: oracle_hcm, country: AE, urls: ["https://iabeey.fa.ocs.oraclecloud.com"], site: CX_1001 }
+  # Oman
+  - { name: National University of Science and Technology, kind: portal, country: OM, urls: ["https://portal.nu.edu.om/jobs/"] }
+  # Not reachable from GitHub on 2026-12-14 (firewall blocks, broken TLS certificate chain or no jobs page):
+  # Kuwait University (ku.edu.kw certificate chain incomplete), Khalifa University and Abdullah Al Salem
+  # University (firewall "Web Page Blocked"), Sultan Qaboos University ("Request Rejected"), University of
+  # Sharjah HR site (timeout), Gulf Medical University (JavaScript-only portal). Their adverts usually also
+  # appear on Times Higher Education or Chronicle, which are searched above.

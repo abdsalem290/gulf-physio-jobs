@@ -97,3 +97,66 @@ def test_physiology_post_is_strict():
                               "The Department of Physiology invites applications for Associate Professor")
     assert is_physiology_post("Faculty vacancy", "Assistant Professor in Medical Physiology, College of Medicine")
     assert is_physiology_post("وظائف أعضاء هيئة التدريس", "يعلن قسم علم وظائف الأعضاء عن حاجته إلى أستاذ مشارك")
+
+
+def test_unreachable_source_is_reported_failed():
+    import asyncio
+
+    import httpx
+
+    from app.scrapers.base import GenericScraper, SourceConfig, SourceUnavailable
+
+    def handler(request):
+        return httpx.Response(403, text="blocked")
+
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            cfg = SourceConfig.from_dict({"name": "Blocked", "kind": "portal", "urls": ["https://example.org/jobs"]})
+            await GenericScraper(cfg, ["physiology"], client).run()
+
+    try:
+        asyncio.run(go())
+    except SourceUnavailable:
+        return
+    raise AssertionError("a source whose pages all fail must raise SourceUnavailable")
+
+
+def test_gulf_only_skips_adverts_outside_the_gulf():
+    import httpx
+
+    from app.scrapers.base import GenericScraper, SourceConfig
+
+    html = """<ul>
+      <li><a href="/job/1/assistant-professor-physiology/">Assistant Professor of Physiology</a> University of Iowa, USA</li>
+      <li><a href="/job/2/associate-professor-physiology/">Associate Professor of Physiology</a> Qatar University, Doha, Qatar</li>
+    </ul>"""
+    cfg = SourceConfig.from_dict({"name": "Board", "kind": "search", "urls": ["https://x.org/?q={q}"],
+                                  "link_pattern": "/job/\\d+", "gulf_only": True})
+    links = GenericScraper(cfg, ["physiology"], httpx.AsyncClient())._candidate_links(html, "https://x.org/")
+    assert [h for h, _ in links] == ["https://x.org/job/2/associate-professor-physiology/"]
+
+
+def test_oracle_hcm_reads_public_json():
+    import asyncio
+
+    import httpx
+
+    from app.scrapers.base import SourceConfig
+    from app.scrapers.oracle_hcm import OracleHcmScraper
+
+    def handler(request):
+        if "recruitingCEJobRequisitions" in str(request.url):
+            return httpx.Response(200, json={"items": [{"requisitionList": [
+                {"Id": "7", "Title": "Associate Professor of Physiology", "ShortDescriptionStr": "College of Medicine"},
+                {"Id": "8", "Title": "Assistant Professor in Artificial Intelligence", "ShortDescriptionStr": "IT"},
+            ]}]})
+        return httpx.Response(200, json={"items": [{"ExternalDescriptionStr": "<p>Department of Physiology, Ajman, UAE</p>"}]})
+
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            cfg = SourceConfig.from_dict({"name": "Ajman University", "kind": "oracle_hcm", "country": "AE",
+                                          "urls": ["https://h.example"], "site": "CX_1"})
+            return await OracleHcmScraper(cfg, ["physiology"], client).run()
+
+    out = asyncio.run(go())
+    assert len(out) == 1 and out[0].url.endswith("/sites/CX_1/job/7") and "Ajman" in out[0].body
