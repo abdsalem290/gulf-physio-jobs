@@ -1,0 +1,22 @@
+GULF PHYSIOLOGY FACULTY JOBS >= {{ "{:,.0f}".format(min_jod) }} JOD / MONTH
+Daily 2:00 PM report - {{ report_date_en }}
+وظائف الفسيولوجيا في الخليج - تقرير الساعة 2:00 ظهرًا - {{ report_date_ar }}
+==================================================================
+
+EXECUTIVE SUMMARY / الملخص التنفيذي
+{{ r.jobs|length }} positions meet all criteria / وظيفة تطابق جميع المعايير
+{% for s in summary %}  {{ s.en }} / {{ s.ar }}: {{ s.count }}{% if s.top_jod %} (top {{ money(s.top_jod, "JOD") }}){% endif %}
+{% endfor %}
+{% for j in r.jobs %}
+------------------------------------------------------------------
+#{{ loop.index }} {{ j.title }}
+University / الجامعة: {{ j.university }}{% if j.university_ar %} / {{ j.university_ar }}{% endif %} - {{ COUNTRY[j.country][0] }}{% if j.city %}, {{ j.city }}{% endif %}
+Rank / الرتبة: {{ rank_en(j.ranks) }} / {{ rank_ar(j.ranks) }}
+Monthly / الراتب الشهري: {{ money(j.salary.total_monthly, j.salary.currency) }}  =  {{ money(j.total_monthly_jod, "JOD") }}{% if j.salary.estimated %} (estimated / تقديري){% endif %}
+Deadline / آخر موعد: {{ fmt_date(j.deadline) }}
+{% if j.requirements %}Key requirements / المتطلبات:
+{% for req in j.requirements %}  - {{ req }}
+{% endfor %}{% endif %}Apply / التقديم: {{ j.apply_url }}
+{% endfor %}
+------------------------------------------------------------------
+Ranks: Assistant, Associate, Full Professor only. Package = base + standard GCC allowances, today's FX ({{ r.fx.source }}).

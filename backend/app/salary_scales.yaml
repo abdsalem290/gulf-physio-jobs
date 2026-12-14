@@ -1,0 +1,39 @@
+# Indicative TOTAL monthly packages (base + housing + transport + other standard allowances)
+# used ONLY when an advert states no salary and UNKNOWN_SALARY_POLICY=estimate.
+# Jobs priced from this table are flagged "estimated" in the app and the email.
+#
+# ⚠️  These are rough placeholders, not verified scales. Replace them with figures from each
+#     university's published expatriate faculty scale before relying on them.
+#     Ranks: ASSISTANT / ASSOCIATE / FULL.  5,000 JOD ≈ 2,165 KWD / 25,670 QAR / 25,900 AED / 26,450 SAR / 2,715 OMR.
+
+KW:
+  currency: KWD
+  default:      { ASSISTANT: 2300, ASSOCIATE: 2700, FULL: 3200 }
+  institutions:
+    Kuwait University: { ASSISTANT: 2400, ASSOCIATE: 2800, FULL: 3300 }
+
+QA:
+  currency: QAR
+  default:      { ASSISTANT: 30000, ASSOCIATE: 36000, FULL: 42000 }
+  institutions:
+    Qatar University: { ASSISTANT: 32000, ASSOCIATE: 38000, FULL: 45000 }
+
+AE:
+  currency: AED
+  default:      { ASSISTANT: 33000, ASSOCIATE: 40000, FULL: 48000 }
+  institutions:
+    Khalifa University: { ASSISTANT: 36000, ASSOCIATE: 43000, FULL: 52000 }
+    United Arab Emirates University: { ASSISTANT: 34000, ASSOCIATE: 41000, FULL: 49000 }
+    Mohammed Bin Rashid University: { ASSISTANT: 36000, ASSOCIATE: 44000, FULL: 54000 }
+
+SA:
+  currency: SAR
+  default:      { ASSISTANT: 24000, ASSOCIATE: 30000, FULL: 36000 }
+  institutions:
+    King Abdullah University of Science and Technology: { ASSISTANT: 40000, ASSOCIATE: 48000, FULL: 58000 }
+
+OM:
+  currency: OMR
+  default:      { ASSISTANT: 2400, ASSOCIATE: 2900, FULL: 3400 }
+  institutions:
+    Sultan Qaboos University: { ASSISTANT: 2500, ASSOCIATE: 3000, FULL: 3500 }

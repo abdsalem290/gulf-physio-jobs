@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">وظائف الفسيولوجيا في الخليج</string>
+
+    <!-- الإشعارات -->
+    <string name="channel_daily_name">تنبيهات الفسيولوجيا اليومية</string>
+    <string name="channel_daily_desc">موجز يومي الساعة 2:00 ظهرًا لوظائف أعضاء هيئة التدريس في علم وظائف الأعضاء في الخليج براتب لا يقل عن 5,000 دينار أردني شهريًا.</string>
+    <string name="channel_sync_name">المزامنة في الخلفية</string>
+    <plurals name="notif_new_vacancies_title">
+        <item quantity="zero">لا توجد شواغر جديدة ≥ 5,000 دينار</item>
+        <item quantity="one">شاغر جديد واحد في الفسيولوجيا بالخليج ≥ 5,000 دينار</item>
+        <item quantity="two">شاغران جديدان في الفسيولوجيا بالخليج ≥ 5,000 دينار</item>
+        <item quantity="few">%d شواغر جديدة في الفسيولوجيا بالخليج ≥ 5,000 دينار</item>
+        <item quantity="many">%d شاغرًا جديدًا في الفسيولوجيا بالخليج ≥ 5,000 دينار</item>
+        <item quantity="other">%d شاغر جديد في الفسيولوجيا بالخليج ≥ 5,000 دينار</item>
+    </plurals>
+    <string name="notif_no_new_title">التقرير اليومي: لا توجد شواغر جديدة اليوم</string>
+    <string name="notif_total_line">%d إعلانًا نشطًا يطابق معاييرك</string>
+    <string name="notif_country_line">%1$s: %2$d</string>
+    <string name="notif_sync_failed_title">تعذّر تحديث التقرير اليومي</string>
+    <string name="notif_sync_failed_body">تعذّر الوصول إلى خادم التقارير. افتح التطبيق لإعادة المحاولة.</string>
+    <string name="notif_syncing">جارٍ جلب تقرير الفسيولوجيا لساعة 2:00 ظهرًا…</string>
+
+    <!-- التنقل -->
+    <string name="nav_messages">الرسائل اليومية</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="back">رجوع</string>
+    <string name="switch_language">تغيير اللغة</string>
+    <string name="share">مشاركة</string>
+
+    <!-- لوحة المعلومات -->
+    <string name="dashboard_title">وظائف الفسيولوجيا · الخليج</string>
+    <string name="last_report">آخر تقرير: %s</string>
+    <string name="no_report_yet">لا يوجد تقرير بعد. يصل أول تقرير الساعة 2:00 ظهرًا، أو شغّله الآن.</string>
+    <string name="next_report">التقرير القادم: %s</string>
+    <plurals name="vacancies_count">
+        <item quantity="zero">لا توجد شواغر</item>
+        <item quantity="one">شاغر واحد</item>
+        <item quantity="two">شاغران</item>
+        <item quantity="few">%d شواغر</item>
+        <item quantity="many">%d شاغرًا</item>
+        <item quantity="other">%d شاغر</item>
+    </plurals>
+    <string name="new_count">%d جديد</string>
+    <string name="threshold_title">الحد الأدنى للحزمة: 5,000 دينار أردني شهريًا</string>
+    <string name="threshold_equivalents">ما يعادل %s</string>
+    <string name="trigger_now">تشغيل تقرير 2:00 ظهرًا وإرسال البريد الآن</string>
+    <string name="triggering">جارٍ البحث في البوابات وإرسال البريد…</string>
+    <string name="trigger_success">التقرير جاهز: %1$d شاغر. تم إرسال البريد: %2$s</string>
+    <string name="yes">نعم</string>
+    <string name="no">لا</string>
+    <string name="trigger_failed">تعذّر الوصول إلى خادم التقارير: %s</string>
+    <string name="refresh_failed">فشل التحديث: %s</string>
+    <string name="all_countries">الكل</string>
+    <string name="empty_jobs">لا توجد وظائف تطابق عوامل التصفية في هذا التقرير.</string>
+    <string name="notif_permission_rationale">اسمح بالإشعارات ليصلك تنبيه تقرير الساعة 2:00 ظهرًا.</string>
+    <string name="exact_alarm_rationale">اسمح بالمنبّهات الدقيقة ليصدر التقرير الساعة 2:00 ظهرًا تمامًا حتى في وضع توفير البطارية.</string>
+    <string name="grant">سماح</string>
+
+    <!-- الدول -->
+    <string name="country_kw">الكويت</string>
+    <string name="country_qa">قطر</string>
+    <string name="country_ae">الإمارات</string>
+    <string name="country_sa">السعودية</string>
+    <string name="country_om">عُمان</string>
+
+    <!-- الرتب -->
+    <string name="rank_assistant">أستاذ مساعد</string>
+    <string name="rank_associate">أستاذ مشارك</string>
+    <string name="rank_full">أستاذ (بروفيسور)</string>
+
+    <!-- الراتب -->
+    <string name="salary_title">الحزمة الشهرية</string>
+    <string name="salary_estimated">تقدير مبني على سلّم الرواتب المنشور للمؤسسة. يُرجى التحقق مع الموارد البشرية.</string>
+    <string name="salary_base">الراتب الأساسي</string>
+    <string name="salary_housing">بدل السكن</string>
+    <string name="salary_transport">بدل المواصلات</string>
+    <string name="salary_academic">البدل الأكاديمي</string>
+    <string name="salary_other">بدلات أخرى</string>
+    <string name="salary_total">الإجمالي الشهري</string>
+    <string name="salary_local">العملة المحلية</string>
+    <string name="salary_jod">دينار أردني</string>
+    <string name="per_month">/ شهريًا</string>
+
+    <!-- تفاصيل الوظيفة -->
+    <string name="job_detail_title">تفاصيل الوظيفة</string>
+    <string name="deadline">آخر موعد للتقديم</string>
+    <string name="deadline_value">آخر موعد: %s</string>
+    <string name="deadline_open">مفتوح حتى إشغال الوظيفة</string>
+    <string name="requirements">المتطلبات الرئيسية</string>
+    <string name="apply_now">قدّم الآن</string>
+    <string name="source">المصدر: %s</string>
+    <string name="department">القسم</string>
+    <string name="new_badge">جديد</string>
+
+    <!-- الرسائل -->
+    <string name="messages_title">الرسائل اليومية</string>
+    <string name="search_hint">ابحث في التقارير والجامعات والرتب…</string>
+    <string name="messages_empty">لا توجد موجزات يومية محفوظة بعد.</string>
+    <string name="trigger_scheduled">يوميًا 2:00 ظهرًا</string>
+    <string name="trigger_manual">تشغيل يدوي</string>
+    <string name="trigger_push">إشعار فوري</string>
+    <string name="trigger_backup">فحص في الخلفية</string>
+    <string name="trigger_refresh">تحديث</string>
+    <string name="email_sent_yes">تم إرسال البريد</string>
+    <string name="email_sent_no">لم يُرسل البريد</string>
+    <string name="report_title">التقرير اليومي</string>
+    <string name="report_greeting">مساء الخير. إليكم موجز اليوم لوظائف أعضاء هيئة التدريس في الفسيولوجيا بالخليج.</string>
+
+    <!-- الإعدادات -->
+    <string name="settings_title">إعدادات البريد والتقرير</string>
+    <string name="recipients_title">مستلمو البريد</string>
+    <string name="add_recipient">إضافة مستلم</string>
+    <string name="recipient_hint">name@university.edu</string>
+    <string name="invalid_email">أدخل عنوان بريد إلكتروني صحيحًا</string>
+    <string name="remove">إزالة</string>
+    <string name="email_enabled">إرسال تقرير البريد اليومي</string>
+    <string name="email_schedule_info">يُرسل يوميًا الساعة 2:00 ظهرًا (UTC+3) بالعربية والإنجليزية بصيغة HTML مع نسخة نصية.</string>
+    <string name="save_sync">حفظ ومزامنة مع الخادم</string>
+    <string name="settings_saved">تم الحفظ والمزامنة</string>
+    <string name="settings_saved_local">تم الحفظ على الهاتف. فشلت المزامنة مع الخادم: %s</string>
+    <string name="backend_section">خادم التقارير</string>
+    <string name="backend_url">رابط الخادم</string>
+    <string name="api_key">مفتاح الواجهة البرمجية</string>
+    <string name="language_section">اللغة</string>
+    <string name="lang_english">English</string>
+    <string name="lang_arabic">العربية</string>
+    <string name="permissions_section">التسليم الساعة 2:00 ظهرًا</string>
+    <string name="notif_permission">الإشعارات</string>
+    <string name="exact_alarm_permission">منبّه دقيق للساعة 2:00 ظهرًا</string>
+    <string name="granted">مسموح</string>
+    <string name="not_granted">غير مسموح</string>
+    <string name="test_section">اختبار</string>
+</resources>

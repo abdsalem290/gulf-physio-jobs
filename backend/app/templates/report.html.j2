@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gulf Physiology Faculty Jobs</title>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f6;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1d2b2e;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f6;">
+<tr><td align="center" style="padding:20px 10px;">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#ffffff;border-radius:10px;overflow:hidden;">
+
+  <!-- Header -->
+  <tr><td style="background:#0B5D6B;color:#ffffff;padding:22px 24px;">
+    <div style="font-size:20px;font-weight:700;">Gulf Physiology Faculty Jobs ≥ {{ "{:,.0f}".format(min_jod) }} JOD / month</div>
+    <div dir="rtl" style="font-size:18px;font-weight:700;margin-top:6px;text-align:right;">وظائف أعضاء هيئة التدريس في الفسيولوجيا بالخليج ≥ ٥٬٠٠٠ دينار أردني شهريًا</div>
+    <div style="font-size:13px;opacity:.85;margin-top:8px;">Daily 2:00 PM report · {{ report_date_en }} &nbsp;|&nbsp; <span dir="rtl">تقرير الساعة 2:00 ظهرًا · {{ report_date_ar }}</span></div>
+  </td></tr>
+
+  <!-- Executive summary -->
+  <tr><td style="padding:20px 24px 4px;">
+    <div style="font-size:16px;font-weight:700;color:#0B5D6B;">Executive summary · <span dir="rtl">الملخص التنفيذي</span></div>
+    <p style="margin:8px 0 12px;font-size:14px;">{{ r.jobs|length }} Assistant, Associate and Full Professor positions in Physiology meet the {{ "{:,.0f}".format(min_jod) }} JOD monthly minimum (base salary + standard allowances).</p>
+    <p dir="rtl" style="margin:0 0 12px;font-size:14px;text-align:right;">{{ r.jobs|length }} وظيفة بدرجة أستاذ مساعد أو أستاذ مشارك أو أستاذ في الفسيولوجيا تحقق الحد الأدنى البالغ ٥٬٠٠٠ دينار أردني شهريًا (الراتب الأساسي + البدلات المعتادة).</p>
+    <table role="presentation" width="100%" cellpadding="6" cellspacing="0" style="border-collapse:collapse;font-size:13px;">
+      <tr style="background:#e3ecee;">
+        <th align="left">Country · الدولة</th><th align="center">Vacancies · الشواغر</th><th align="right">Top package · أعلى حزمة</th><th align="right">5,000 JOD ≈</th>
+      </tr>
+      {% for s in summary %}
+      <tr style="border-bottom:1px solid #e3ecee;">
+        <td>{{ s.flag }} {{ s.en }} · {{ s.ar }}</td>
+        <td align="center"><b>{{ s.count }}</b></td>
+        <td align="right">{{ money(s.top_jod, "JOD") if s.top_jod else "—" }}</td>
+        <td align="right" style="color:#5b6b6e;">{{ money(s.threshold, s.currency) }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <div style="font-size:11px;color:#5b6b6e;margin-top:6px;">FX ({{ r.fx.source }}): 1 KWD = {{ "%.3f"|format(r.fx.jod_per_unit.get("KWD", 0)) }} JOD · 1 QAR = {{ "%.4f"|format(r.fx.jod_per_unit.get("QAR", 0)) }} · 1 AED = {{ "%.4f"|format(r.fx.jod_per_unit.get("AED", 0)) }} · 1 SAR = {{ "%.4f"|format(r.fx.jod_per_unit.get("SAR", 0)) }} · 1 OMR = {{ "%.3f"|format(r.fx.jod_per_unit.get("OMR", 0)) }} JOD</div>
+  </td></tr>
+
+  <!-- Job cards -->
+  <tr><td style="padding:16px 24px 8px;">
+    <div style="font-size:16px;font-weight:700;color:#0B5D6B;">Ranked positions · <span dir="rtl">الوظائف مرتبة حسب الراتب</span></div>
+  </td></tr>
+  {% if not r.jobs %}
+  <tr><td style="padding:0 24px 16px;font-size:14px;">No positions met all criteria today. <span dir="rtl">لا توجد وظائف تطابق جميع المعايير اليوم.</span></td></tr>
+  {% endif %}
+  {% for j in r.jobs %}
+  {% set c = COUNTRY[j.country] %}
+  <tr><td style="padding:6px 24px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #d5e2e5;border-radius:8px;">
+      <tr><td style="padding:14px 16px;">
+        <div style="font-size:12px;color:#0B5D6B;font-weight:700;">#{{ loop.index }} · {{ c[2] }} {{ j.university }}{% if j.university_ar %} · <span dir="rtl">{{ j.university_ar }}</span>{% endif %}{% if j.city %} · {{ j.city }}{% endif %}</div>
+        <div style="font-size:16px;font-weight:700;margin:4px 0;">{{ j.title }}</div>
+        <div style="font-size:13px;margin-bottom:8px;">{{ rank_en(j.ranks) }} · <span dir="rtl">{{ rank_ar(j.ranks) }}</span></div>
+        <table role="presentation" width="100%" cellpadding="6" cellspacing="0" style="font-size:13px;border-collapse:collapse;">
+          <tr>
+            <td style="background:#cdedf1;border-radius:6px 0 0 6px;">Monthly · شهريًا<br><b>{{ money(j.salary.total_monthly, j.salary.currency) }}</b></td>
+            <td style="background:#fcebc4;border-radius:0 6px 6px 0;">JOD equivalent · بالدينار<br><b>{{ money(j.total_monthly_jod, "JOD") }}</b></td>
+          </tr>
+        </table>
+        {% if j.salary.base_monthly or j.salary.allowances %}
+        <div style="font-size:12px;color:#5b6b6e;margin-top:6px;">
+          Base {{ money(j.salary.base_monthly, j.salary.currency) }}{% for k, v in j.salary.allowances.items() %} + {{ ALLOWANCE.get(k, ALLOWANCE["other"])[0] }} {{ money(v, j.salary.currency) }}{% endfor %}
+        </div>
+        {% endif %}
+        {% if j.salary.estimated %}<div style="font-size:11px;color:#9a6a00;margin-top:4px;">≈ Estimated from published scale (not stated in advert) · تقدير وفق سلّم الرواتب</div>{% endif %}
+        <div style="font-size:13px;margin-top:8px;"><b>Deadline · آخر موعد:</b> {{ fmt_date(j.deadline) }} · <span dir="rtl">{{ fmt_date(j.deadline, True) }}</span></div>
+        {% if j.requirements %}
+        <div style="font-size:13px;margin-top:6px;"><b>Key requirements · المتطلبات:</b>
+          <ul style="margin:4px 0 0 18px;padding:0;">{% for req in j.requirements %}<li>{{ req }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        <div style="margin-top:10px;">
+          <a href="{{ j.apply_url }}" style="display:inline-block;background:#0B5D6B;color:#ffffff;text-decoration:none;padding:9px 16px;border-radius:6px;font-size:13px;font-weight:700;">Apply · قدّم الآن</a>
+          <span style="font-size:11px;color:#5b6b6e;margin-left:8px;">Source: {{ j.source }}</span>
+        </div>
+      </td></tr>
+    </table>
+  </td></tr>
+  {% endfor %}
+
+  <tr><td style="padding:16px 24px 22px;font-size:11px;color:#5b6b6e;">
+    Ranks included: Assistant, Associate and Full Professor only. Packages = base + standard tax-free GCC allowances, converted with today's FX. Always confirm details with the university.
+    <div dir="rtl" style="text-align:right;margin-top:6px;">الرتب المشمولة: أستاذ مساعد وأستاذ مشارك وأستاذ فقط. الحزمة = الراتب الأساسي + البدلات المعتادة المعفاة من الضرائب، محوّلة بسعر صرف اليوم. يُرجى التحقق من التفاصيل مع الجامعة.</div>
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

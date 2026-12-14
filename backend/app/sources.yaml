@@ -1,0 +1,55 @@
+# Search sources crawled every day before 2:00 PM.
+# Each source is fetched, every link whose text (or URL) mentions physiology or an academic rank is
+# followed (up to MAX_DETAIL_PAGES), and the detail page is parsed for rank, salary, deadline and
+# requirements. Career-portal URLs change: if a source keeps failing, update its URL here.
+#   kind: search  → `urls` may contain {q} which is replaced by each query (URL-encoded)
+#   kind: portal  → a university careers page, scanned as-is
+#   country: optional default country for listings found there
+
+queries: ["physiology", "medical physiology", "human physiology", "clinical physiology", "علم وظائف الأعضاء", "الفسيولوجيا"]
+
+sources:
+  # ---------- Aggregators ----------
+  - name: HigherEdJobs
+    kind: search
+    urls: ["https://www.higheredjobs.com/search/advanced_action.cfm?Keyword={q}&PosType=1&InstType=&JobCat=&Region=&SubRegion=&Metro=&OnlyTitle=0&SortBy=1&NumJobs=50"]
+    link_pattern: "details\\.cfm\\?JobCode="
+    english_only: true
+  - name: Times Higher Education Unijobs
+    kind: search
+    urls:
+      - "https://www.timeshighereducation.com/unijobs/listings/?keywords={q}&location=middle-east"
+    link_pattern: "/unijobs/listing/"
+    english_only: true
+  - name: Chronicle Jobs
+    kind: search
+    urls: ["https://jobs.chronicle.com/searchjobs/?Keywords={q}&CountryCode=&LocationId=&countrycode=AE"]
+    link_pattern: "/job/"
+    english_only: true
+  - name: Bayt
+    kind: search
+    urls:
+      - "https://www.bayt.com/en/kuwait/jobs/{q}-professor-jobs/"
+      - "https://www.bayt.com/en/qatar/jobs/{q}-professor-jobs/"
+      - "https://www.bayt.com/en/uae/jobs/{q}-professor-jobs/"
+      - "https://www.bayt.com/en/saudi-arabia/jobs/{q}-professor-jobs/"
+      - "https://www.bayt.com/en/oman/jobs/{q}-professor-jobs/"
+    link_pattern: "/en/[a-z-]+/jobs/.+-\\d+/"
+    english_only: true
+    slug_queries: true
+  - name: GulfTalent
+    kind: search
+    urls: ["https://www.gulftalent.com/jobs/search?keyword={q}"]
+    link_pattern: "/jobs/.+-\\d+"
+    english_only: true
+
+  # ---------- University HR / careers portals ----------
+  - { name: Kuwait University, kind: portal, country: KW, urls: ["https://www.ku.edu.kw/en/jobs", "https://hsc.ku.edu.kw/"] }
+  - { name: Qatar University, kind: portal, country: QA, urls: ["https://careers.qu.edu.qa/"] }
+  - { name: United Arab Emirates University, kind: portal, country: AE, urls: ["https://jobs.uaeu.ac.ae/"] }
+  - { name: Khalifa University, kind: portal, country: AE, urls: ["https://www.ku.ac.ae/careers"] }
+  - { name: Mohammed Bin Rashid University of Medicine and Health Sciences, kind: portal, country: AE, urls: ["https://www.mbru.ac.ae/careers/"] }
+  - { name: King Saud University, kind: portal, country: SA, urls: ["https://ksu.edu.sa/en/jobs"] }
+  - { name: King Abdulaziz University, kind: portal, country: SA, urls: ["https://www.kau.edu.sa/Pages-Jobs.aspx"] }
+  - { name: King Abdullah University of Science and Technology, kind: portal, country: SA, urls: ["https://www.kaust.edu.sa/en/about/careers"] }
+  - { name: Sultan Qaboos University, kind: portal, country: OM, urls: ["https://www.squ.edu.om/Jobs"] }

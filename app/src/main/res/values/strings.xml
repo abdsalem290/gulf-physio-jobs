@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gulf Physiology Jobs</string>
+
+    <!-- Notifications -->
+    <string name="channel_daily_name">Physiology Daily Alerts</string>
+    <string name="channel_daily_desc">Daily 2:00 PM briefing of Gulf physiology faculty vacancies paying at least 5,000 JOD per month.</string>
+    <string name="channel_sync_name">Background sync</string>
+    <plurals name="notif_new_vacancies_title">
+        <item quantity="one">%d new Gulf physiology vacancy ≥ 5,000 JOD</item>
+        <item quantity="other">%d new Gulf physiology vacancies ≥ 5,000 JOD</item>
+    </plurals>
+    <string name="notif_no_new_title">Daily report: no new vacancies today</string>
+    <string name="notif_total_line">%d active listings meet your criteria</string>
+    <string name="notif_country_line">%1$s: %2$d</string>
+    <string name="notif_sync_failed_title">Daily report could not be refreshed</string>
+    <string name="notif_sync_failed_body">The report server could not be reached. Open the app to retry.</string>
+    <string name="notif_syncing">Fetching the 2:00 PM physiology report…</string>
+
+    <!-- Navigation / common -->
+    <string name="nav_messages">Daily messages</string>
+    <string name="nav_settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="switch_language">Switch language</string>
+    <string name="share">Share</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Physiology Jobs · Gulf</string>
+    <string name="last_report">Last report: %s</string>
+    <string name="no_report_yet">No report yet. The first one arrives at 2:00 PM, or trigger it now.</string>
+    <string name="next_report">Next report: %s</string>
+    <plurals name="vacancies_count">
+        <item quantity="one">%d vacancy</item>
+        <item quantity="other">%d vacancies</item>
+    </plurals>
+    <string name="new_count">%d new</string>
+    <string name="threshold_title">Minimum package: 5,000 JOD per month</string>
+    <string name="threshold_equivalents">Equivalent to %s</string>
+    <string name="trigger_now">Trigger 2:00 PM Report &amp; Email Now</string>
+    <string name="triggering">Searching portals and sending email…</string>
+    <string name="trigger_success">Report ready: %1$d vacancies. Email sent: %2$s</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="trigger_failed">Could not reach the report server: %s</string>
+    <string name="refresh_failed">Refresh failed: %s</string>
+    <string name="all_countries">All</string>
+    <string name="empty_jobs">No positions match the filters in this report.</string>
+    <string name="notif_permission_rationale">Allow notifications so the 2:00 PM report can alert you.</string>
+    <string name="exact_alarm_rationale">Allow exact alarms so the report fires at exactly 2:00 PM, even in battery saver.</string>
+    <string name="grant">Allow</string>
+
+    <!-- Countries -->
+    <string name="country_kw">Kuwait</string>
+    <string name="country_qa">Qatar</string>
+    <string name="country_ae">UAE</string>
+    <string name="country_sa">Saudi Arabia</string>
+    <string name="country_om">Oman</string>
+
+    <!-- Ranks -->
+    <string name="rank_assistant">Assistant Professor</string>
+    <string name="rank_associate">Associate Professor</string>
+    <string name="rank_full">Professor</string>
+
+    <!-- Salary -->
+    <string name="salary_title">Monthly package</string>
+    <string name="salary_estimated">Estimated from the institution\'s published salary scale. Verify with HR.</string>
+    <string name="salary_base">Base salary</string>
+    <string name="salary_housing">Housing allowance</string>
+    <string name="salary_transport">Transportation allowance</string>
+    <string name="salary_academic">Academic allowance</string>
+    <string name="salary_other">Other allowances</string>
+    <string name="salary_total">Total per month</string>
+    <string name="salary_local">Local</string>
+    <string name="salary_jod">JOD</string>
+    <string name="per_month">/ month</string>
+
+    <!-- Job detail -->
+    <string name="job_detail_title">Position details</string>
+    <string name="deadline">Application deadline</string>
+    <string name="deadline_value">Deadline: %s</string>
+    <string name="deadline_open">Open until filled</string>
+    <string name="requirements">Key requirements</string>
+    <string name="apply_now">Apply now</string>
+    <string name="source">Source: %s</string>
+    <string name="department">Department</string>
+    <string name="new_badge">NEW</string>
+
+    <!-- Messages -->
+    <string name="messages_title">Daily messages</string>
+    <string name="search_hint">Search reports, universities, ranks…</string>
+    <string name="messages_empty">No daily briefings stored yet.</string>
+    <string name="trigger_scheduled">Daily 2:00 PM</string>
+    <string name="trigger_manual">Manual run</string>
+    <string name="trigger_push">Push</string>
+    <string name="trigger_backup">Background check</string>
+    <string name="trigger_refresh">Refresh</string>
+    <string name="email_sent_yes">Email sent</string>
+    <string name="email_sent_no">Email not sent</string>
+    <string name="report_title">Daily report</string>
+    <string name="report_greeting">Good afternoon. Here is today\'s Gulf physiology faculty briefing.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Email &amp; report settings</string>
+    <string name="recipients_title">Email recipients</string>
+    <string name="add_recipient">Add recipient</string>
+    <string name="recipient_hint">name@university.edu</string>
+    <string name="invalid_email">Enter a valid email address</string>
+    <string name="remove">Remove</string>
+    <string name="email_enabled">Send the daily email report</string>
+    <string name="email_schedule_info">Sent every day at 2:00 PM (UTC+3) in Arabic and English, as HTML with a plain-text copy.</string>
+    <string name="save_sync">Save and sync to server</string>
+    <string name="settings_saved">Settings saved and synced</string>
+    <string name="settings_saved_local">Saved on this phone. Server sync failed: %s</string>
+    <string name="backend_section">Report server</string>
+    <string name="backend_url">Server URL</string>
+    <string name="api_key">API key</string>
+    <string name="language_section">Language</string>
+    <string name="lang_english">English</string>
+    <string name="lang_arabic">العربية</string>
+    <string name="permissions_section">Delivery at 2:00 PM</string>
+    <string name="notif_permission">Notifications</string>
+    <string name="exact_alarm_permission">Exact 2:00 PM alarm</string>
+    <string name="granted">Allowed</string>
+    <string name="not_granted">Not allowed</string>
+    <string name="test_section">Test</string>
+</resources>

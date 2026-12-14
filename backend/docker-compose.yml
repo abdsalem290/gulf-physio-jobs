@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/srv/data          # SQLite + manual_listings.yaml survive restarts
+    restart: unless-stopped

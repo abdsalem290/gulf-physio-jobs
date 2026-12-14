@@ -1,0 +1,35 @@
+GULF PHYSIOLOGY FACULTY JOBS >= 5,000 JOD / MONTH
+Daily 2:00 PM report - 15 Dec 2026
+وظائف الفسيولوجيا في الخليج - تقرير الساعة 2:00 ظهرًا - ١٥ ديسمبر ٢٠٢٦
+==================================================================
+
+EXECUTIVE SUMMARY / الملخص التنفيذي
+2 positions meet all criteria / وظيفة تطابق جميع المعايير
+  Kuwait / الكويت: 1 (top JOD 5,888)
+  Qatar / قطر: 1 (top JOD 6,233)
+  United Arab Emirates / الإمارات: 0
+  Saudi Arabia / السعودية: 0
+  Oman / عُمان: 0
+
+
+------------------------------------------------------------------
+#1 Associate Professor of Physiology (SAMPLE)
+University / الجامعة: Kuwait University / جامعة الكويت - Kuwait, Kuwait City
+Rank / الرتبة: Associate Professor / أستاذ مشارك
+Monthly / الراتب الشهري: KWD 2,550  =  JOD 5,888
+Deadline / آخر موعد: 31 Jan 2027
+Key requirements / المتطلبات:
+  - PhD in Physiology or MD with postgraduate training in Physiology
+  - Strong record of peer-reviewed publications
+Apply / التقديم: https://example.org/apply/1
+
+------------------------------------------------------------------
+#2 Assistant Professor of Medical Physiology (SAMPLE)
+University / الجامعة: Qatar University / جامعة قطر - Qatar, Doha
+Rank / الرتبة: Assistant Professor / أستاذ مساعد
+Monthly / الراتب الشهري: QAR 32,000  =  JOD 6,233 (estimated / تقديري)
+Deadline / آخر موعد: Open until filled
+Apply / التقديم: https://example.org/apply/2
+
+------------------------------------------------------------------
+Ranks: Assistant, Associate, Full Professor only. Package = base + standard GCC allowances, today's FX (peg-fallback).

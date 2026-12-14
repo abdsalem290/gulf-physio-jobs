@@ -1,0 +1,90 @@
+# Free "backend" for the app: GitHub runs the search every day, publishes the results as static
+# files the app downloads, and emails the report at 2:00 PM (UTC+3). No server needed.
+#
+# The app reads:  https://raw.githubusercontent.com/<owner>/<repo>/main/public/api/reports/latest
+# The repository must be PUBLIC so the app can read those files without a password.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   EMAIL_RECIPIENTS  comma-separated addresses that receive the daily email (kept out of the code)
+#   SMTP_USER         e.g. your Gmail address
+#   SMTP_PASSWORD     a Gmail "app password" (not your normal password)
+# Optional: SMTP_HOST (default smtp.gmail.com), SMTP_PORT (default 587), EMAIL_FROM, RESEND_API_KEY
+name: Daily 2 PM report
+
+on:
+  schedule:
+    # 10:20 UTC = 13:20 Amman/Gulf time. GitHub can start scheduled runs late, so the search
+    # runs early and the job waits until 14:00 (11:00 UTC) before sending the email.
+    - cron: "20 10 * * *"
+  workflow_dispatch:
+    inputs:
+      email_now:
+        description: "Search now and email the report immediately"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      RUN_IN_PROCESS_SCHEDULER: "false"
+      DATABASE_PATH: ${{ github.workspace }}/state/gulfphysio.db
+      DEFAULT_RECIPIENTS: ${{ secrets.EMAIL_RECIPIENTS }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      EMAIL_FROM: ${{ secrets.EMAIL_FROM || format('Gulf Physiology Jobs <{0}>', secrets.SMTP_USER) }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: mkdir -p ../state ../public
+
+      - name: Search now and email immediately (manual run)
+        if: github.event_name == 'workflow_dispatch' && inputs.email_now
+        run: python -m app.cli trigger
+
+      - name: Search now without email (manual run)
+        if: github.event_name == 'workflow_dispatch' && !inputs.email_now
+        run: python -m app.cli trigger --no-email
+
+      - name: Search for today's report (scheduled run)
+        if: github.event_name == 'schedule'
+        run: python -m app.cli prepare
+
+      - name: Publish results for the app
+        run: python -m app.cli publish ../public
+
+      - name: Save results
+        run: ../.github/scripts/commit-results.sh "Report $(date -u +%F) (search)"
+
+      - name: Wait until 2:00 PM (UTC+3)
+        if: github.event_name == 'schedule'
+        run: |
+          target=$(date -u -d "today 11:00" +%s); now=$(date -u +%s)
+          if [ "$now" -lt "$target" ]; then echo "Waiting $((target-now))s"; sleep $((target-now)); fi
+
+      - name: Send the 2:00 PM email
+        if: github.event_name == 'schedule'
+        run: python -m app.cli dispatch
+
+      - name: Save delivery status
+        if: github.event_name == 'schedule'
+        run: ../.github/scripts/commit-results.sh "Report $(date -u +%F) (sent)"
