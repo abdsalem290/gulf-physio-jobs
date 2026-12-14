@@ -63,7 +63,7 @@
 
     <!-- Salary -->
     <string name="salary_title">Monthly package</string>
-    <string name="salary_estimated">Estimated from the institution\'s published salary scale. Verify with HR.</string>
+    <string name="salary_estimated">Salary not stated in the advert. The figure shown is a rough estimate.</string>
     <string name="salary_base">Base salary</string>
     <string name="salary_housing">Housing allowance</string>
     <string name="salary_transport">Transportation allowance</string>

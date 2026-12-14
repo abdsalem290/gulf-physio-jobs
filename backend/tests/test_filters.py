@@ -160,3 +160,22 @@ def test_oracle_hcm_reads_public_json():
 
     out = asyncio.run(go())
     assert len(out) == 1 and out[0].url.endswith("/sites/CX_1/job/7") and "Ajman" in out[0].body
+
+
+def test_unstated_salary_is_kept_but_low_stated_salary_is_dropped():
+    from app import pipeline
+    from app.config import Settings
+    from app.models import Fx
+    from app.salary import SalaryScales
+    from app.scrapers.base import RawListing
+
+    fx = Fx(jod_per_unit=dict(FALLBACK_JOD_PER_UNIT), fetched_at="x", source="t")
+    settings = Settings()
+    scales = SalaryScales.load(settings.salary_scales_file)
+    no_salary = RawListing(title="Assistant Professor of Physiology", url="u1", source="Alfaisal University",
+                           institution="Alfaisal University", body="Department of Physiology, Riyadh", country_hint="SA")
+    low_salary = RawListing(title="Assistant Professor of Physiology", url="u2", source="X",
+                            institution="X University", body="Riyadh, Saudi Arabia. Salary SAR 15,000 per month")
+    job = pipeline.evaluate(no_salary, fx, scales, settings)
+    assert job is not None and job.salary.estimated
+    assert pipeline.evaluate(low_salary, fx, scales, settings) is None

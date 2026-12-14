@@ -60,7 +60,11 @@ def evaluate(listing: RawListing, fx: Fx, scales: SalaryScales, settings: Settin
             return skip("salary not stated, no estimate")
 
     total_jod = to_jod(salary.total_monthly or 0.0, salary.currency, fx)
-    if total_jod is None or total_jod < settings.min_monthly_jod:
+    if total_jod is None:
+        return skip("currency could not be converted")
+    # The 5,000 JOD minimum applies to stated salaries. An advert that states no salary is kept and
+    # flagged "salary not stated" (the user's choice, 2026-12-14), since the estimate is only a guess.
+    if not salary.estimated and total_jod < settings.min_monthly_jod:
         est = " (estimated)" if salary.estimated else ""
         return skip(f"salary {total_jod or 0:,.0f} JOD{est} < {settings.min_monthly_jod:,.0f}")
 
@@ -137,7 +141,8 @@ async def build_report(settings: Settings, storage: Storage, kind: str = "schedu
         if job and (job.id not in jobs or not job.salary.estimated):
             jobs[job.id] = job
 
-    ranked = sorted(jobs.values(), key=lambda j: (-j.total_monthly_jod, j.country))
+    # Stated salaries first (highest first), then adverts with no stated salary.
+    ranked = sorted(jobs.values(), key=lambda j: (j.salary.estimated, -j.total_monthly_jod, j.country))
     storage.first_seen([j.id for j in ranked])
     by_country = {c: sum(1 for j in ranked if j.country == c) for c in GCC}
     report = Report(

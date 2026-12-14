@@ -64,7 +64,7 @@
           Base {{ money(j.salary.base_monthly, j.salary.currency) }}{% for k, v in j.salary.allowances.items() %} + {{ ALLOWANCE.get(k, ALLOWANCE["other"])[0] }} {{ money(v, j.salary.currency) }}{% endfor %}
         </div>
         {% endif %}
-        {% if j.salary.estimated %}<div style="font-size:11px;color:#9a6a00;margin-top:4px;">≈ Estimated from published scale (not stated in advert) · تقدير وفق سلّم الرواتب</div>{% endif %}
+        {% if j.salary.estimated %}<div style="font-size:11px;color:#9a6a00;margin-top:4px;">Salary not stated in the advert (figure is a rough estimate) · الراتب غير مذكور في الإعلان (الرقم تقدير تقريبي)</div>{% endif %}
         <div style="font-size:13px;margin-top:8px;"><b>Deadline · آخر موعد:</b> {{ fmt_date(j.deadline) }} · <span dir="rtl">{{ fmt_date(j.deadline, True) }}</span></div>
         {% if j.requirements %}
         <div style="font-size:13px;margin-top:6px;"><b>Key requirements · المتطلبات:</b>

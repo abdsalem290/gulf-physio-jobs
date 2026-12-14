@@ -133,8 +133,9 @@ Oppo, Samsung "deep sleep") also need *Battery → Unrestricted* for the app.
 - **Salary**: base + housing + transport + academic/other allowances are parsed from the advert (monthly or
   annual, ranges use the midpoint) and converted with the day's FX. Anything under 5,000 JOD is dropped, on the
   server and again on the phone.
-- **No salary in the advert**: with `UNKNOWN_SALARY_POLICY=estimate` the package comes from
-  `backend/app/salary_scales.yaml` and is clearly marked *estimated*; set it to `exclude` to drop such adverts.
+- **No salary in the advert**: with `UNKNOWN_SALARY_POLICY=estimate` (default) the advert is still shown,
+  marked *salary not stated* / *الراتب غير مذكور*, with a rough figure from `backend/app/salary_scales.yaml`;
+  the 5,000 JOD minimum is applied only to stated salaries. Set it to `exclude` to drop such adverts.
   ⚠️ The figures in that file are placeholders, not verified scales. Please replace them.
 
 ## 5. Optional: Firebase push

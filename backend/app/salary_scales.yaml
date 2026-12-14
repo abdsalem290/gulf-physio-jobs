@@ -1,5 +1,6 @@
 # Indicative TOTAL monthly packages (base + housing + transport + other standard allowances)
-# used ONLY when an advert states no salary and UNKNOWN_SALARY_POLICY=estimate.
+# used ONLY when an advert states no salary and UNKNOWN_SALARY_POLICY=estimate. Such adverts are shown
+# as "salary not stated" whatever this figure is; it only gives a rough idea.
 # Jobs priced from this table are flagged "estimated" in the app and the email.
 #
 # ⚠️  These are rough placeholders, not verified scales. Replace them with figures from each

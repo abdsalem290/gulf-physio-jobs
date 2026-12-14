@@ -158,7 +158,8 @@ class JobRepository @Inject constructor(
             ?: ((salary.baseMonthly ?: 0.0) + salary.allowances.values.sum()).takeIf { it > 0 }
             ?: return null
         val totalJod = converter.toJod(totalLocal, currency) ?: totalMonthlyJod ?: return null
-        if (!converter.meetsThreshold(totalJod)) return null
+        // The 5,000 JOD minimum applies to stated salaries; adverts with no stated salary are kept and flagged.
+        if (!salary.estimated && !converter.meetsThreshold(totalJod)) return null
 
         return JobEntity(
             reportId = 0,

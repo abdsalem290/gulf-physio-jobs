@@ -154,6 +154,6 @@ class SalaryScales:
                     currency=c.get("currency", "USD"),
                     total_monthly=float(total),
                     estimated=True,
-                    note="Not stated in the advert; indicative total from salary_scales.yaml.",
+                    note="Salary not stated in the advert; the figure is a rough estimate from salary_scales.yaml.",
                 )
         return None

@@ -71,7 +71,7 @@
 
     <!-- الراتب -->
     <string name="salary_title">الحزمة الشهرية</string>
-    <string name="salary_estimated">تقدير مبني على سلّم الرواتب المنشور للمؤسسة. يُرجى التحقق مع الموارد البشرية.</string>
+    <string name="salary_estimated">الراتب غير مذكور في الإعلان، والرقم المعروض تقدير تقريبي.</string>
     <string name="salary_base">الراتب الأساسي</string>
     <string name="salary_housing">بدل السكن</string>
     <string name="salary_transport">بدل المواصلات</string>
