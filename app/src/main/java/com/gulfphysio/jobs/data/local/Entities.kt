@@ -24,6 +24,7 @@ data class DailyReportEntity(
     val countAe: Int,
     val countSa: Int,
     val countOm: Int,
+    val countBh: Int = 0,
     val emailSent: Boolean,
     val isRead: Boolean = false,
     val jodPerUnit: Map<String, Double>,

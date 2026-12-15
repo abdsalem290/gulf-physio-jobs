@@ -6,7 +6,7 @@ import androidx.room.TypeConverters
 
 @Database(
     entities = [DailyReportEntity::class, JobEntity::class, FxRateEntity::class],
-    version = 1,
+    version = 2, // 2: Bahrain count (destructive migration: cached reports are downloaded again)
     exportSchema = false,
 )
 @TypeConverters(Converters::class)

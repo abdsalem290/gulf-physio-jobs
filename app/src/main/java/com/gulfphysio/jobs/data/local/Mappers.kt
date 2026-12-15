@@ -22,6 +22,7 @@ fun DailyReportEntity.toDomain(): DailyReport = DailyReport(
         GulfCountry.AE to countAe,
         GulfCountry.SA to countSa,
         GulfCountry.OM to countOm,
+        GulfCountry.BH to countBh,
     ),
     emailSent = emailSent,
     isRead = isRead,

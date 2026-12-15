@@ -12,12 +12,14 @@ from .models import Report
 TEMPLATES = Path(__file__).parent / "templates"
 _env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html", "j2"]))
 
+COUNTRY_CURRENCY = {"KW": "KWD", "QA": "QAR", "AE": "AED", "SA": "SAR", "OM": "OMR", "BH": "BHD"}
 COUNTRY = {
     "KW": ("Kuwait", "الكويت", "🇰🇼"),
     "QA": ("Qatar", "قطر", "🇶🇦"),
     "AE": ("United Arab Emirates", "الإمارات", "🇦🇪"),
     "SA": ("Saudi Arabia", "السعودية", "🇸🇦"),
     "OM": ("Oman", "عُمان", "🇴🇲"),
+    "BH": ("Bahrain", "البحرين", "🇧🇭"),
 }
 RANK = {
     "ASSISTANT": ("Assistant Professor", "أستاذ مساعد"),
@@ -39,7 +41,7 @@ def money(v: float | None, cur: str, ar: bool = False) -> str:
     s = f"{v:,.0f}"
     if ar:
         return s.translate(_ARABIC_DIGITS).replace(",", "٬") + " " + {
-            "JOD": "د.أ", "KWD": "د.ك", "QAR": "ر.ق", "AED": "د.إ", "SAR": "ر.س", "OMR": "ر.ع.", "USD": "$"}.get(cur, cur)
+            "JOD": "د.أ", "KWD": "د.ك", "QAR": "ر.ق", "AED": "د.إ", "SAR": "ر.س", "OMR": "ر.ع.", "BHD": "د.ب", "USD": "$"}.get(cur, cur)
     return f"{cur} {s}"
 
 
@@ -60,8 +62,8 @@ def _context(report: Report, min_jod: float) -> dict:
         summary.append({
             "code": code, "en": en, "ar": ar, "flag": flag, "count": len(jobs),
             "top_jod": max((j.total_monthly_jod for j in jobs), default=None),
-            "threshold": threshold_in({"KW": "KWD", "QA": "QAR", "AE": "AED", "SA": "SAR", "OM": "OMR"}[code], report.fx, min_jod),
-            "currency": {"KW": "KWD", "QA": "QAR", "AE": "AED", "SA": "SAR", "OM": "OMR"}[code],
+            "threshold": threshold_in(COUNTRY_CURRENCY[code], report.fx, min_jod),
+            "currency": COUNTRY_CURRENCY[code],
         })
     return {
         "r": report, "summary": summary, "COUNTRY": COUNTRY, "RANK": RANK, "ALLOWANCE": ALLOWANCE,

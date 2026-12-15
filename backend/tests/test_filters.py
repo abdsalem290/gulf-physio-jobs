@@ -17,6 +17,7 @@ def test_thresholds_match_spec():
     assert abs(threshold_in("AED", FX) - 25900) < 30
     assert abs(threshold_in("SAR", FX) - 26450) < 30
     assert abs(threshold_in("OMR", FX) - 2715) < 5
+    assert abs(threshold_in("BHD", FX) - 2652) < 5
 
 
 def test_ranks_en_ar():
@@ -206,3 +207,26 @@ def test_university_careers_page_is_found_from_home_page():
 
     out = asyncio.run(go())
     assert [l.url for l in out] == ["https://uni.example/en/careers/42"]
+
+
+def test_bahrain_salary_and_country():
+    from app.extract import detect_country
+
+    s = parse_salary("Monthly salary BD 2,400 plus housing allowance BHD 500", "BHD")
+    assert s.currency == "BHD" and s.total_monthly == 2900
+    assert detect_country("Arabian Gulf University, Manama, Kingdom of Bahrain") == "BH"
+
+
+def test_staff_directory_is_not_a_job():
+    from app import pipeline
+    from app.config import Settings
+    from app.models import Fx
+    from app.salary import SalaryScales
+    from app.scrapers.base import RawListing
+
+    fx = Fx(jod_per_unit=dict(FALLBACK_JOD_PER_UNIT), fetched_at="x", source="t")
+    settings = Settings()
+    listing = RawListing(title="Research Faculty Directory | RCSI Medical University of Bahrain", url="u", source="RCSI",
+                         institution="RCSI Medical University of Bahrain", country_hint="BH",
+                         body="Professor of Physiology, Department of Physiology, Busaiteen, Bahrain")
+    assert pipeline.evaluate(listing, fx, SalaryScales.load(settings.salary_scales_file), settings) is None

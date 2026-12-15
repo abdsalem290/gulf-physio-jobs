@@ -5,7 +5,7 @@
 #
 # ⚠️  These are rough placeholders, not verified scales. Replace them with figures from each
 #     university's published expatriate faculty scale before relying on them.
-#     Ranks: ASSISTANT / ASSOCIATE / FULL.  5,000 JOD ≈ 2,165 KWD / 25,670 QAR / 25,900 AED / 26,450 SAR / 2,715 OMR.
+#     Ranks: ASSISTANT / ASSOCIATE / FULL.  5,000 JOD ≈ 2,165 KWD / 25,670 QAR / 25,900 AED / 26,450 SAR / 2,715 OMR / 2,650 BHD.
 
 KW:
   currency: KWD
@@ -38,3 +38,7 @@ OM:
   default:      { ASSISTANT: 2400, ASSOCIATE: 2900, FULL: 3400 }
   institutions:
     Sultan Qaboos University: { ASSISTANT: 2500, ASSOCIATE: 3000, FULL: 3500 }
+
+BH:
+  currency: BHD
+  default:      { ASSISTANT: 2200, ASSOCIATE: 2600, FULL: 3000 }

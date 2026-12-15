@@ -10,6 +10,7 @@ import yaml
 from .models import Salary
 
 CURRENCY_TOKENS: list[tuple[str, str]] = [
+    (r"BHD|B\.?D\.?|Bahraini\s+Dinars?|د\.?\s?ب|دينار\s+بحريني", "BHD"),
     (r"KWD|K\.?D\.?|Kuwaiti\s+Dinars?|د\.?\s?ك|دينار(?:\s+كويتي)?", "KWD"),
     (r"QAR|Q\.?R\.?|Qatari\s+Riyals?|ر\.?\s?ق|ريال\s+قطري", "QAR"),
     (r"AED|Dhs?\.?|Dirhams?|د\.?\s?إ|درهم", "AED"),
@@ -85,7 +86,7 @@ def extract_amounts(text: str) -> list[_Amount]:
     return out
 
 
-_MONTHLY_CEILING = {"KWD": 6000, "OMR": 7000, "QAR": 90000, "AED": 90000, "SAR": 90000, "USD": 25000}
+_MONTHLY_CEILING = {"KWD": 6000, "BHD": 7000, "OMR": 7000, "QAR": 90000, "AED": 90000, "SAR": 90000, "USD": 25000}
 
 
 def _looks_annual(value: float, cur: str) -> bool:

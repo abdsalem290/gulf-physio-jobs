@@ -24,7 +24,7 @@ from .storage import Storage
 
 log = logging.getLogger(__name__)
 
-COUNTRY_CURRENCY = {"KW": "KWD", "QA": "QAR", "AE": "AED", "SA": "SAR", "OM": "OMR"}
+COUNTRY_CURRENCY = {"KW": "KWD", "QA": "QAR", "AE": "AED", "SA": "SAR", "OM": "OMR", "BH": "BHD"}
 GCC = tuple(COUNTRY_CURRENCY)
 
 
@@ -39,6 +39,8 @@ def evaluate(listing: RawListing, fx: Fx, scales: SalaryScales, settings: Settin
         log.info("excluded (%s): %s | %s", reason, listing.title[:90], listing.url)
         return None
 
+    if _NOT_AN_ADVERT.search(listing.title or ""):
+        return skip("page is not a job advert")
     if not is_physiology_post(listing.title, listing.body):
         return skip("not a physiology post")
     # Rank must be in the title (or, failing that, in the first lines of the advert).
@@ -89,6 +91,13 @@ def evaluate(listing: RawListing, fx: Fx, scales: SalaryScales, settings: Settin
         posted_date=listing.posted,
     )
 
+
+# Staff directories, publication lists and news pages mention physiology and professors but are not adverts.
+_NOT_AN_ADVERT = re.compile(
+    r"\bdirectory\b|\bour\s+(?:people|faculty|staff|team)\b|\bprofiles?\b|\bpublications?\b|\bnews\b|"
+    r"\bevents?\b|\bresearch\s+(?:centre|center|groups?)\b|\babout\s+us\b|\bcitations?\b|دليل|الأخبار",
+    re.I,
+)
 
 SCRAPERS = {"oracle_hcm": OracleHcmScraper}
 

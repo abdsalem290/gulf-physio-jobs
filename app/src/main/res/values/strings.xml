@@ -55,6 +55,7 @@
     <string name="country_ae">UAE</string>
     <string name="country_sa">Saudi Arabia</string>
     <string name="country_om">Oman</string>
+    <string name="country_bh">Bahrain</string>
 
     <!-- Ranks -->
     <string name="rank_assistant">Assistant Professor</string>

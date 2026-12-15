@@ -13,10 +13,11 @@ COUNTRIES: dict[str, list[str]] = {
            "الإمارات", "أبوظبي", "دبي", "الشارقة", "العين"],
     "SA": ["saudi", "ksa", "riyadh", "jeddah", "dammam", "thuwal", "qassim", "buraidah", "taif", "makkah", "mecca", "medina", "abha", "al khobar",
            "السعودية", "الرياض", "جدة", "الدمام", "مكة", "المدينة"],
+    "BH": ["bahrain", "manama", "isa town", "sakhir", "muharraq", "البحرين", "المنامة"],
     "OM": ["oman", "muscat", "sohar", "salalah", "nizwa", "سلطنة عمان", "عُمان", "مسقط"],
 }
 CITIES = ["Kuwait City", "Doha", "Abu Dhabi", "Dubai", "Sharjah", "Al Ain", "Ajman", "Riyadh", "Jeddah", "Dammam",
-          "Thuwal", "Makkah", "Medina", "Abha", "Al Khobar", "Muscat", "Sohar", "Salalah", "Nizwa"]
+          "Thuwal", "Makkah", "Medina", "Abha", "Al Khobar", "Muscat", "Sohar", "Salalah", "Nizwa", "Manama", "Isa Town", "Sakhir"]
 
 UNIVERSITY_AR: dict[str, str] = {
     "Kuwait University": "جامعة الكويت",
@@ -36,6 +37,11 @@ UNIVERSITY_AR: dict[str, str] = {
     "RAK Medical and Health Sciences University": "جامعة رأس الخيمة للطب والعلوم الصحية",
     "Ajman University": "جامعة عجمان",
     "National University of Science and Technology": "الجامعة الوطنية للعلوم والتكنولوجيا",
+    "Princess Nourah bint Abdulrahman University": "جامعة الأميرة نورة بنت عبدالرحمن",
+    "Imam Abdulrahman Bin Faisal University": "جامعة الإمام عبدالرحمن بن فيصل",
+    "University of Bahrain": "جامعة البحرين",
+    "Arabian Gulf University": "جامعة الخليج العربي",
+    "RCSI Medical University of Bahrain": "الجامعة الطبية - الكلية الملكية للجراحين في إيرلندا - البحرين",
 }
 
 RANK_AR = {"ASSISTANT": "أستاذ مساعد", "ASSOCIATE": "أستاذ مشارك", "FULL": "أستاذ"}

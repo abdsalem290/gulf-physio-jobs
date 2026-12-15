@@ -26,7 +26,7 @@ class Job(BaseModel):
     title_ar: str | None = None
     university: str
     university_ar: str | None = None
-    country: str  # KW QA AE SA OM
+    country: str  # KW QA AE SA OM BH
     city: str | None = None
     ranks: list[str]  # ASSISTANT / ASSOCIATE / FULL
     department: str | None = None

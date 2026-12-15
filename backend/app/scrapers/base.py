@@ -4,9 +4,11 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
+import ssl
 from dataclasses import dataclass, field
 from urllib.parse import quote, quote_plus, urljoin, urlparse
 
+import certifi
 import httpx
 from bs4 import BeautifulSoup
 
@@ -89,6 +91,35 @@ def page_text(html: str) -> tuple[str, str]:
     return title, text
 
 
+_AIA_CLIENTS: dict[str, httpx.AsyncClient] = {}
+
+
+async def _aia_client(host: str, base: httpx.AsyncClient) -> httpx.AsyncClient:
+    """A client that trusts the usual roots plus the intermediate certificate the site forgot to send."""
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding
+    from cryptography.x509.oid import AuthorityInformationAccessOID
+
+    # Read (not trust) the site's certificate, only to learn where its issuer's certificate is published.
+    pem = await asyncio.to_thread(ssl.get_server_certificate, (host, 443), timeout=20)
+    leaf = x509.load_pem_x509_certificate(pem.encode())
+    aia = leaf.extensions.get_extension_for_class(x509.AuthorityInformationAccess).value
+    issuer_urls = [d.access_location.value for d in aia if d.access_method == AuthorityInformationAccessOID.CA_ISSUERS]
+    if not issuer_urls:
+        raise httpx.ConnectError(f"{host}: incomplete certificate chain and no issuer URL")
+    raw = (await base.get(issuer_urls[0], follow_redirects=True)).content
+    try:
+        issuer = x509.load_der_x509_certificate(raw)
+    except ValueError:
+        issuer = x509.load_pem_x509_certificate(raw)
+    ctx = ssl.create_default_context(cafile=certifi.where())
+    ctx.load_verify_locations(cadata=issuer.public_bytes(Encoding.PEM).decode())
+    client = httpx.AsyncClient(verify=ctx, timeout=base.timeout, headers=base.headers)
+    _AIA_CLIENTS[host] = client
+    log.info("%s: completed the certificate chain with %s", host, issuer.subject.rfc4514_string())
+    return client
+
+
 class GenericScraper:
     def __init__(self, cfg: SourceConfig, queries: list[str], client: httpx.AsyncClient, max_details: int = 25):
         self.cfg = cfg
@@ -112,7 +143,18 @@ class GenericScraper:
     async def _get(self, url: str, attempts: int = 3) -> str | None:
         for attempt in range(1, attempts + 1):
             try:
-                r = await self.client.get(url, follow_redirects=True)
+                host = urlparse(url).hostname or ""
+                client = _AIA_CLIENTS.get(host) or self.client
+                try:
+                    r = await client.get(url, follow_redirects=True)
+                except httpx.ConnectError as exc:
+                    if "unable to get local issuer certificate" not in str(exc) or host in _AIA_CLIENTS:
+                        raise
+                    # The site sends an incomplete certificate chain. Browsers fetch the missing
+                    # intermediate certificate from the address in the site's certificate; do the same,
+                    # then connect again with full verification against the usual root certificates.
+                    client = await _aia_client(host, self.client)
+                    r = await client.get(url, follow_redirects=True)
                 if r.status_code >= 400:
                     log.info("%s: HTTP %s for %s", self.cfg.name, r.status_code, url)
                     return None

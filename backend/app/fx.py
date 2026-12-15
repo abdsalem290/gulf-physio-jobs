@@ -1,4 +1,4 @@
-"""Daily FX rates for KWD, QAR, AED, SAR, OMR (and USD) against JOD."""
+"""Daily FX rates for KWD, QAR, AED, SAR, OMR, BHD (and USD) against JOD."""
 from __future__ import annotations
 
 import logging
@@ -10,9 +10,9 @@ from .models import Fx
 
 log = logging.getLogger(__name__)
 
-CURRENCIES = ("KWD", "QAR", "AED", "SAR", "OMR", "USD")
+CURRENCIES = ("KWD", "QAR", "AED", "SAR", "OMR", "BHD", "USD")
 
-# JOD per 1 unit. JOD, QAR, AED, SAR, OMR are USD-pegged; KWD is basket-pegged (approximate).
+# JOD per 1 unit. JOD, QAR, AED, SAR, OMR, BHD are USD-pegged; KWD is basket-pegged (approximate).
 FALLBACK_JOD_PER_UNIT: dict[str, float] = {
     "JOD": 1.0,
     "USD": 0.709,
@@ -21,6 +21,7 @@ FALLBACK_JOD_PER_UNIT: dict[str, float] = {
     "AED": 0.19305,
     "SAR": 0.18904,
     "OMR": 1.8416,
+    "BHD": 1.8857,
 }
 
 # Free, key-less endpoints; the first that answers wins.

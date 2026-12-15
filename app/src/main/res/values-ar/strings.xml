@@ -63,6 +63,7 @@
     <string name="country_ae">الإمارات</string>
     <string name="country_sa">السعودية</string>
     <string name="country_om">عُمان</string>
+    <string name="country_bh">البحرين</string>
 
     <!-- الرتب -->
     <string name="rank_assistant">أستاذ مساعد</string>

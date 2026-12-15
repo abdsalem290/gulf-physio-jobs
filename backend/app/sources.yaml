@@ -42,6 +42,27 @@ sources:
     link_pattern: "/naturecareers/job/\\d+"
     english_only: true
     gulf_only: true
+  # Universities whose own sites refuse automated visitors: their adverts on these boards instead.
+  - name: Blocked universities on job boards
+    kind: search
+    urls:
+      - "https://www.timeshighereducation.com/unijobs/listings/?keywords=Kuwait+University"
+      - "https://www.timeshighereducation.com/unijobs/listings/?keywords=Khalifa+University"
+      - "https://www.timeshighereducation.com/unijobs/listings/?keywords=Sultan+Qaboos+University"
+      - "https://www.timeshighereducation.com/unijobs/listings/?keywords=Princess+Nourah"
+      - "https://www.timeshighereducation.com/unijobs/listings/?keywords=Imam+Abdulrahman+Bin+Faisal"
+      - "https://www.timeshighereducation.com/unijobs/listings/?keywords=Arabian+Gulf+University"
+      - "https://jobs.chronicle.com/searchjobs/?Keywords=Kuwait+University"
+      - "https://jobs.chronicle.com/searchjobs/?Keywords=Khalifa+University"
+      - "https://jobs.chronicle.com/searchjobs/?Keywords=Sultan+Qaboos+University"
+      - "https://jobs.chronicle.com/searchjobs/?Keywords=Princess+Nourah"
+      - "https://jobs.chronicle.com/searchjobs/?Keywords=Imam+Abdulrahman+Bin+Faisal"
+      - "https://jobs.chronicle.com/searchjobs/?Keywords=Arabian+Gulf+University"
+      - "https://www.nature.com/naturecareers/jobs/search?keywords=Khalifa+University"
+      - "https://www.nature.com/naturecareers/jobs/search?keywords=Sultan+Qaboos+University"
+      - "https://www.nature.com/naturecareers/jobs/search?keywords=Kuwait+University"
+    link_pattern: "/unijobs/listing/\\d+|/job/\\d+|/naturecareers/job/\\d+"
+    gulf_only: true
   # Not used, because they refuse automated access (403, bot challenge or firewall), which we respect:
   # Bayt, GulfTalent, Naukrigulf, Foundit Gulf, HigherEdJobs, jobs.ac.uk, AcademicPositions,
   # AcademicJobs.com, APS Job Board. Adverts seen there can be added to data/manual_listings.yaml.
@@ -154,6 +175,24 @@ sources:
   - { name: Muscat University, kind: university, country: OM, urls: ["https://www.muscatuniversity.edu.om/"] }
   - { name: German University of Technology in Oman, kind: university, country: OM, urls: ["https://www.gutech.edu.om/"] }
   - { name: Middle East College, kind: university, country: OM, urls: ["https://www.mec.edu.om/"] }
+
+  # Bahrain
+  - { name: University of Bahrain, kind: university, country: BH, urls: ["https://www.uob.edu.bh/"] }
+  - { name: Arabian Gulf University, kind: university, country: BH, urls: ["https://www.agu.edu.bh/"] }
+  - { name: RCSI Medical University of Bahrain, kind: university, country: BH, urls: ["https://www.rcsi.com/bahrain"] }
+  - { name: Royal University for Women, kind: university, country: BH, urls: ["https://www.ruw.edu.bh/"] }
+  - { name: Ahlia University, kind: university, country: BH, urls: ["https://www.ahlia.edu.bh/"] }
+  - { name: Applied Science University Bahrain, kind: university, country: BH, urls: ["https://www.asu.edu.bh/"] }
+  - { name: Gulf University, kind: university, country: BH, urls: ["https://www.gulfuniversity.edu.bh/"] }
+  - { name: Kingdom University, kind: university, country: BH, urls: ["https://www.ku.edu.bh/"] }
+  - { name: University College of Bahrain, kind: university, country: BH, urls: ["https://www.ucb.edu.bh/"] }
+  - { name: AMA International University Bahrain, kind: university, country: BH, urls: ["https://www.amaiu.edu.bh/"] }
+  - { name: Bahrain Polytechnic, kind: university, country: BH, urls: ["https://www.polytechnic.bh/"] }
+  - { name: American University of Bahrain, kind: university, country: BH, urls: ["https://aubh.edu.bh/"] }
+  - { name: British University of Bahrain, kind: university, country: BH, urls: ["https://www.bub.bh/"] }
+  - { name: University of Technology Bahrain, kind: university, country: BH, urls: ["https://www.utb.edu.bh/"] }
+  - { name: Arab Open University Bahrain, kind: university, country: BH, urls: ["https://www.aou.org.bh/"] }
+
   # Sites that block automated visitors (firewall, bot challenge, or no access from outside the country)
   # show up in the report's failed list; we do not try to get around those blocks. On 2026-12-14 about a
   # third of these sites refused GitHub's servers. Their adverts usually also appear on THE / Chronicle.

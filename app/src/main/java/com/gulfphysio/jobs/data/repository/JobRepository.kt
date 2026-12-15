@@ -138,6 +138,7 @@ class JobRepository @Inject constructor(
             countAe = counts["AE"] ?: 0,
             countSa = counts["SA"] ?: 0,
             countOm = counts["OM"] ?: 0,
+            countBh = counts["BH"] ?: 0,
             emailSent = dto.emailSent,
             jodPerUnit = converter.let { c ->
                 (JodSalaryConverter.GULF_CURRENCIES + "USD").associateWith { c.rateFor(it) ?: 0.0 }
@@ -201,6 +202,7 @@ class JobRepository @Inject constructor(
             GulfCountry.AE to listOf("uae", "emirates", "الإمارات", "dubai", "abu dhabi", "دبي", "أبوظبي"),
             GulfCountry.SA to listOf("saudi", "ksa", "السعودية", "riyadh", "jeddah", "الرياض", "جدة"),
             GulfCountry.OM to listOf("oman", "عمان", "عُمان", "muscat", "مسقط"),
+            GulfCountry.BH to listOf("bahrain", "البحرين", "manama", "المنامة"),
         )
 
         fun today(): LocalDate = LocalDate.now(DailyReportScheduler.REPORT_ZONE)

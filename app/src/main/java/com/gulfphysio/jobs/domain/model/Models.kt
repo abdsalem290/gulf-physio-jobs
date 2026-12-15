@@ -2,13 +2,14 @@ package com.gulfphysio.jobs.domain.model
 
 import java.time.LocalDate
 
-/** The five Gulf countries covered by the search, with their local currency. */
+/** The six Gulf (GCC) countries covered by the search, with their local currency. */
 enum class GulfCountry(val code: String, val currency: String, val flag: String) {
     KW("KW", "KWD", "🇰🇼"),
     QA("QA", "QAR", "🇶🇦"),
     AE("AE", "AED", "🇦🇪"),
     SA("SA", "SAR", "🇸🇦"),
-    OM("OM", "OMR", "🇴🇲");
+    OM("OM", "OMR", "🇴🇲"),
+    BH("BH", "BHD", "🇧🇭");
 
     companion object {
         fun fromCode(code: String?): GulfCountry? =

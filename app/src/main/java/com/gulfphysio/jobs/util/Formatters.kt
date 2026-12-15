@@ -23,6 +23,7 @@ object Formatters {
         "AED" to "د.إ",
         "SAR" to "ر.س",
         "OMR" to "ر.ع.",
+        "BHD" to "د.ب",
         "USD" to "$",
     )
 
@@ -40,7 +41,7 @@ object Formatters {
 
     /** "JOD 5,120" in English, "٥٬١٢٠ د.أ" in Arabic. */
     fun money(amount: Double, currency: String, locale: Locale): String {
-        val n = number(amount, locale, if (currency.uppercase() in setOf("KWD", "OMR", "JOD") && amount < 100) 2 else 0)
+        val n = number(amount, locale, if (currency.uppercase() in setOf("KWD", "OMR", "BHD", "JOD") && amount < 100) 2 else 0)
         val label = currencyLabel(currency, locale)
         return if (isArabic(locale)) "$n $label" else "$label $n"
     }
@@ -66,6 +67,7 @@ fun Context.countryName(country: GulfCountry): String = getString(
         GulfCountry.AE -> R.string.country_ae
         GulfCountry.SA -> R.string.country_sa
         GulfCountry.OM -> R.string.country_om
+        GulfCountry.BH -> R.string.country_bh
     },
 )
 
@@ -81,4 +83,5 @@ fun GulfCountry.labelRes(): Int = when (this) {
     GulfCountry.AE -> R.string.country_ae
     GulfCountry.SA -> R.string.country_sa
     GulfCountry.OM -> R.string.country_om
+    GulfCountry.BH -> R.string.country_bh
 }

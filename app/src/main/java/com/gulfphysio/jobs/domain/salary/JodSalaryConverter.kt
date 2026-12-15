@@ -5,7 +5,7 @@ package com.gulfphysio.jobs.domain.salary
  *
  * Rates are expressed as "JOD per 1 unit of currency" and come from the backend's daily FX fetch.
  * When no fresh rate is available the peg-based fallbacks below are used (JOD, QAR, AED, SAR and
- * OMR are all pegged to USD; KWD is basket-pegged, so its fallback is approximate).
+ * OMR, BHD are all pegged to USD; KWD is basket-pegged, so its fallback is approximate).
  */
 class JodSalaryConverter(rates: Map<String, Double> = emptyMap()) {
 
@@ -41,8 +41,9 @@ class JodSalaryConverter(rates: Map<String, Double> = emptyMap()) {
             "AED" to 0.19305, // 5,000 JOD ≈ 25,900 AED
             "SAR" to 0.18904, // 5,000 JOD ≈ 26,450 SAR
             "OMR" to 1.8416,  // 5,000 JOD ≈ 2,715 OMR
+            "BHD" to 1.8857,  // 5,000 JOD ≈ 2,652 BHD
         )
 
-        val GULF_CURRENCIES = listOf("KWD", "QAR", "AED", "SAR", "OMR")
+        val GULF_CURRENCIES = listOf("KWD", "QAR", "AED", "SAR", "OMR", "BHD")
     }
 }
