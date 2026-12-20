@@ -1,0 +1,41 @@
+name: netpulse_optimizer
+description: "NetPulse Optimizer: diagnose and optimize Wi-Fi and internet on Android, iOS and Windows."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  crypto: ^3.0.8
+  ffi: ^2.2.0
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  http: ^1.7.0
+  material_ui: ^1.1.0
+  path_provider: ^2.1.7
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+  win32: ^6.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  msix: ^3.18.0
+
+flutter:
+  uses-material-design: true
+
+# MSIX package for the Microsoft Store (dart run msix:create --store).
+# Partner Center re-signs it; for sideloading use the Inno Setup EXE instead.
+msix_config:
+  display_name: NetPulse Optimizer
+  publisher_display_name: NetPulse
+  identity_name: NetPulse.Optimizer
+  msix_version: 1.0.0.0
+  logo_path: windows/runner/resources/app_icon.ico
+  capabilities: internetClient,internetClientServer,privateNetworkClientServer,location,wiFiControl,runFullTrust
+  languages: en-us, ar-sa
+  store: true
