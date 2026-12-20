@@ -101,14 +101,13 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> refreshBasics() => _task('basics', () async {
-    final results = await Future.wait([
-      platform.wifiLink().catchError((_) => null),
-      platform.netInfo(),
-      PublicInfo.fetch(),
-    ]);
-    link = results[0] as WifiLink?;
-    net = results[1] as NetInfo;
-    publicInfo = results[2] as PublicInfo;
+    // Each source fills in independently, so one slow or failing probe
+    // (e.g. no internet for the ISP lookup) never blanks the others.
+    await Future.wait([
+      platform.wifiLink().then((v) => link = v).catchError((Object e) { log.insert(0, 'wifi: $e'); return null; }),
+      platform.netInfo().then((v) => net = v).catchError((Object e) { log.insert(0, 'net: $e'); return NetInfo(); }),
+      PublicInfo.fetch().then((v) => publicInfo = v),
+    ].map((f) => f.whenComplete(notifyListeners)));
     if (Platform.isWindows) {
       winAdapter = await WindowsOptimizer.activeAdapter();
       if (winAdapter != null) snapshots.register(WindowsAdapterTarget(winAdapter!));
