@@ -16,14 +16,14 @@ import UIKit
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate, CLLocationManagerDelegate {
   private let location = CLLocationManager()
   private var pendingPermission: FlutterResult?
-  private let monitor = NWPathMonitor()
-  private var path: NWPath?
+  private let monitor = Network.NWPathMonitor()
+  private var path: Network.NWPath?
 
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    monitor.pathUpdateHandler = { [weak self] p in self?.path = p }
+    monitor.pathUpdateHandler = { [weak self] (p: Network.NWPath) in self?.path = p }
     monitor.start(queue: DispatchQueue(label: "netpulse.path"))
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
@@ -107,8 +107,8 @@ import UIKit
     }
     var transport: String?
     if let p = path {
-      transport = p.usesInterfaceType(.wifi) ? "wifi" : p.usesInterfaceType(.cellular) ? "cellular" :
-        p.usesInterfaceType(.wiredEthernet) ? "ethernet" : "other"
+      transport = p.usesInterfaceType(Network.NWInterface.InterfaceType.wifi) ? "wifi" : p.usesInterfaceType(Network.NWInterface.InterfaceType.cellular) ? "cellular" :
+        p.usesInterfaceType(Network.NWInterface.InterfaceType.wiredEthernet) ? "ethernet" : "other"
     }
     return ["gateway": gateway, "localIp": ip, "dnsServers": [String](), "interfaceName": "en0", "transport": transport]
   }
